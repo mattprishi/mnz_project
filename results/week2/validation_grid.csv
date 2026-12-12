@@ -1,0 +1,961 @@
+split,q,group,method,parameter,days,profit
+validation,11,pooled,calendar,100 100 100 100 100 100,93,447.741935
+validation,11,pooled,calendar,100 100 100 100 100 90,93,461.417591
+validation,11,pooled,calendar,100 100 100 100 100 80,93,471.106771
+validation,11,pooled,calendar,100 100 100 100 100 67,93,478.02621
+validation,11,pooled,calendar,100 100 100 100 90 90,93,478.695397
+validation,11,pooled,calendar,100 100 100 100 90 80,93,487.573505
+validation,11,pooled,calendar,100 100 100 100 90 67,93,493.735887
+validation,11,pooled,calendar,100 100 100 100 80 80,93,497.230343
+validation,11,pooled,calendar,100 100 100 100 80 67,93,502.56586
+validation,11,pooled,calendar,100 100 100 100 67 67,93,505.266129
+validation,11,pooled,calendar,100 100 100 90 90 90,93,488.969254
+validation,11,pooled,calendar,100 100 100 90 90 80,93,496.949765
+validation,11,pooled,calendar,100 100 100 90 90 67,93,502.24706
+validation,11,pooled,calendar,100 100 100 90 80 80,93,505.415407
+validation,11,pooled,calendar,100 100 100 90 67 67,93,512.287886
+validation,11,pooled,calendar,100 100 100 80 80 80,93,503.634913
+validation,11,pooled,calendar,100 100 100 80 80 67,93,507.592994
+validation,11,pooled,calendar,100 100 100 80 67 67,93,509.052671
+validation,11,pooled,calendar,100 100 100 67 67 67,93,492.399194
+validation,11,pooled,calendar,100 100 90 90 90 90,93,497.81838
+validation,11,pooled,calendar,100 100 90 90 90 80,93,504.572413
+validation,11,pooled,calendar,100 100 90 90 90 67,93,508.972278
+validation,11,pooled,calendar,100 100 90 90 80 80,93,511.791835
+validation,11,pooled,calendar,100 100 90 90 67 67,93,517.159358
+validation,11,pooled,calendar,100 100 90 80 80 80,93,509.884073
+validation,11,pooled,calendar,100 100 90 67 67 67,93,498.552419
+validation,11,pooled,calendar,100 100 80 80 80 80,93,502.35005
+validation,11,pooled,calendar,100 100 80 80 80 67,93,504.96119
+validation,11,pooled,calendar,100 100 80 80 67 67,93,505.375252
+validation,11,pooled,calendar,100 100 80 67 67 67,93,491.521505
+validation,11,pooled,calendar,100 100 67 67 67 67,93,465.564516
+validation,11,pooled,calendar,100 90 90 90 90 90,93,490.481771
+validation,11,pooled,calendar,100 90 90 90 90 80,93,496.196237
+validation,11,pooled,calendar,100 90 90 90 90 67,93,499.760921
+validation,11,pooled,calendar,100 90 90 90 80 80,93,502.289987
+validation,11,pooled,calendar,100 90 90 90 67 67,93,506.195144
+validation,11,pooled,calendar,100 90 90 80 80 80,93,500.026042
+validation,11,pooled,calendar,100 90 90 67 67 67,93,488.864499
+validation,11,pooled,calendar,100 90 80 80 80 80,93,491.981687
+validation,11,pooled,calendar,100 90 67 67 67 67,93,457.417759
+validation,11,pooled,calendar,100 80 80 80 80 80,93,466.391549
+validation,11,pooled,calendar,100 80 80 80 80 67,93,468.212198
+validation,11,pooled,calendar,100 80 80 80 67 67,93,468.075773
+validation,11,pooled,calendar,100 80 80 67 67 67,93,457.15205
+validation,11,pooled,calendar,100 80 67 67 67 67,93,434.46875
+validation,11,pooled,calendar,100 67 67 67 67 67,93,385.028226
+validation,11,pooled,calendar,90 90 90 90 90 90,93,477.704553
+validation,11,pooled,calendar,90 90 90 90 90 80,93,482.608367
+validation,11,pooled,calendar,90 90 90 90 90 67,93,485.611895
+validation,11,pooled,calendar,90 90 90 90 80 80,93,487.734795
+validation,11,pooled,calendar,90 90 90 90 67 67,93,490.873236
+validation,11,pooled,calendar,90 90 90 80 80 80,93,485.405326
+validation,11,pooled,calendar,90 90 90 67 67 67,93,475.200185
+validation,11,pooled,calendar,90 90 80 80 80 80,93,477.360131
+validation,11,pooled,calendar,90 90 67 67 67 67,93,445.660702
+validation,11,pooled,calendar,90 80 80 80 80 80,93,451.860299
+validation,11,pooled,calendar,90 67 67 67 67 67,93,375.673975
+validation,11,pooled,calendar,80 80 80 80 80 80,93,421.170615
+validation,11,pooled,calendar,80 80 80 80 80 67,93,422.519993
+validation,11,pooled,calendar,80 80 80 80 67 67,93,422.412718
+validation,11,pooled,calendar,80 80 80 67 67 67,93,414.424815
+validation,11,pooled,calendar,80 80 67 67 67 67,93,396.048639
+validation,11,pooled,calendar,80 67 67 67 67 67,93,350.784106
+validation,11,pooled,calendar,67 67 67 67 67 67,93,295.209677
+validation,11,low,calendar,100 100 100 100 100 100,52,409.615385
+validation,11,low,calendar,100 100 100 100 100 90,52,420.120944
+validation,11,low,calendar,100 100 100 100 100 80,52,427.398588
+validation,11,low,calendar,100 100 100 100 100 67,52,431.498798
+validation,11,low,calendar,100 100 100 100 90 90,52,437.735877
+validation,11,low,calendar,100 100 100 100 90 80,52,444.464393
+validation,11,low,calendar,100 100 100 100 90 67,52,448.183744
+validation,11,low,calendar,100 100 100 100 80 80,52,454.089543
+validation,11,low,calendar,100 100 100 100 80 67,52,457.522236
+validation,11,low,calendar,100 100 100 100 67 67,52,461.790865
+validation,11,low,calendar,100 100 100 90 90 90,52,445.667819
+validation,11,low,calendar,100 100 100 90 90 80,52,451.757812
+validation,11,low,calendar,100 100 100 90 90 67,52,455.317157
+validation,11,low,calendar,100 100 100 90 80 80,52,460.651292
+validation,11,low,calendar,100 100 100 90 67 67,52,467.53155
+validation,11,low,calendar,100 100 100 80 80 80,52,458.13777
+validation,11,low,calendar,100 100 100 80 80 67,52,461.34976
+validation,11,low,calendar,100 100 100 80 67 67,52,464.1875
+validation,11,low,calendar,100 100 100 67 67 67,52,447.569712
+validation,11,low,calendar,100 100 90 90 90 90,52,456.453576
+validation,11,low,calendar,100 100 90 90 90 80,52,462.293419
+validation,11,low,calendar,100 100 90 90 90 67,52,465.695162
+validation,11,low,calendar,100 100 90 90 80 80,52,470.236629
+validation,11,low,calendar,100 100 90 90 67 67,52,476.337139
+validation,11,low,calendar,100 100 90 80 80 80,52,468.109976
+validation,11,low,calendar,100 100 90 67 67 67,52,457.543119
+validation,11,low,calendar,100 100 80 80 80 80,52,465.103666
+validation,11,low,calendar,100 100 80 80 80 67,52,467.713792
+validation,11,low,calendar,100 100 80 80 67 67,52,468.922927
+validation,11,low,calendar,100 100 80 67 67 67,52,454.391677
+validation,11,low,calendar,100 100 67 67 67 67,52,433.002404
+validation,11,low,calendar,100 90 90 90 90 90,52,455.857873
+validation,11,low,calendar,100 90 90 90 90 80,52,461.296575
+validation,11,low,calendar,100 90 90 90 90 67,52,464.271935
+validation,11,low,calendar,100 90 90 90 80 80,52,468.344351
+validation,11,low,calendar,100 90 90 90 67 67,52,472.982422
+validation,11,low,calendar,100 90 90 80 80 80,52,466.221454
+validation,11,low,calendar,100 90 90 67 67 67,52,455.373197
+validation,11,low,calendar,100 90 80 80 80 80,52,462.130409
+validation,11,low,calendar,100 90 67 67 67 67,52,430.601863
+validation,11,low,calendar,100 80 80 80 80 80,52,443.552434
+validation,11,low,calendar,100 80 80 80 80 67,52,445.678486
+validation,11,low,calendar,100 80 80 80 67 67,52,445.832632
+validation,11,low,calendar,100 80 80 67 67 67,52,433.735126
+validation,11,low,calendar,100 80 67 67 67 67,52,413.167368
+validation,11,low,calendar,100 67 67 67 67 67,52,369.638221
+validation,11,low,calendar,90 90 90 90 90 90,52,449.704778
+validation,11,low,calendar,90 90 90 90 90 80,52,454.658954
+validation,11,low,calendar,90 90 90 90 90 67,52,457.464243
+validation,11,low,calendar,90 90 90 90 80 80,52,460.900691
+validation,11,low,calendar,90 90 90 90 67 67,52,464.933894
+validation,11,low,calendar,90 90 90 80 80 80,52,458.913011
+validation,11,low,calendar,90 90 90 67 67 67,52,448.570463
+validation,11,low,calendar,90 90 80 80 80 80,52,454.194712
+validation,11,low,calendar,90 90 67 67 67 67,52,424.020733
+validation,11,low,calendar,90 80 80 80 80 80,52,434.903095
+validation,11,low,calendar,90 67 67 67 67 67,52,363.504958
+validation,11,low,calendar,80 80 80 80 80 80,52,411.08774
+validation,11,low,calendar,80 80 80 80 80 67,52,412.823768
+validation,11,low,calendar,80 80 80 80 67 67,52,412.76262
+validation,11,low,calendar,80 80 80 67 67 67,52,403.191707
+validation,11,low,calendar,80 80 67 67 67 67,52,384.804237
+validation,11,low,calendar,80 67 67 67 67 67,52,342.891827
+validation,11,low,calendar,67 67 67 67 67 67,52,294.003606
+validation,11,low,threshold,1.86,52,440.495643
+validation,11,low,threshold,1.84,52,440.495643
+validation,11,low,threshold,1.82,52,442.546725
+validation,11,low,threshold,1.8,52,442.546725
+validation,11,low,threshold,1.78,52,442.546725
+validation,11,low,threshold,1.76,52,442.546725
+validation,11,low,threshold,1.74,52,442.546725
+validation,11,low,threshold,1.72,52,442.546725
+validation,11,low,threshold,1.7,52,442.546725
+validation,11,low,threshold,1.68,52,442.546725
+validation,11,low,threshold,1.66,52,443.804237
+validation,11,low,threshold,1.64,52,444.871695
+validation,11,low,threshold,1.62,52,448.163612
+validation,11,low,threshold,1.6,52,448.163612
+validation,11,low,threshold,1.58,52,448.163612
+validation,11,low,threshold,1.56,52,455.032452
+validation,11,low,threshold,1.54,52,455.032452
+validation,11,low,threshold,1.52,52,455.032452
+validation,11,low,threshold,1.5,52,455.032452
+validation,11,low,threshold,1.48,52,455.578576
+validation,11,low,threshold,1.46,52,455.578576
+validation,11,low,threshold,1.44,52,457.093149
+validation,11,low,threshold,1.42,52,457.093149
+validation,11,low,threshold,1.4,52,457.093149
+validation,11,low,threshold,1.38,52,457.486929
+validation,11,low,threshold,1.36,52,459.411508
+validation,11,low,threshold,1.34,52,463.439453
+validation,11,low,threshold,1.32,52,463.439453
+validation,11,low,threshold,1.3,52,466.869591
+validation,11,low,threshold,1.28,52,466.869591
+validation,11,low,threshold,1.26,52,466.869591
+validation,11,low,threshold,1.24,52,470.062951
+validation,11,low,threshold,1.22,52,470.062951
+validation,11,low,threshold,1.2,52,470.851412
+validation,11,low,threshold,1.18,52,471.282302
+validation,11,low,threshold,1.16,52,471.282302
+validation,11,low,threshold,1.14,52,471.282302
+validation,11,low,threshold,1.12,52,471.917969
+validation,11,low,threshold,1.1,52,471.917969
+validation,11,low,threshold,1.08,52,475.760216
+validation,11,low,threshold,1.06,52,478.140925
+validation,11,low,threshold,1.04,52,480.939904
+validation,11,low,threshold,1.02,52,481.800931
+validation,11,low,threshold,1.0,52,481.800931
+validation,11,low,threshold,0.98,52,483.766376
+validation,11,low,threshold,0.96,52,483.766376
+validation,11,low,threshold,0.94,52,482.690054
+validation,11,low,threshold,0.92,52,484.747145
+validation,11,low,threshold,0.9,52,487.836388
+validation,11,low,threshold,0.88,52,489.713642
+validation,11,low,threshold,0.86,52,489.661508
+validation,11,low,threshold,0.84,52,489.661508
+validation,11,low,threshold,0.82,52,489.315805
+validation,11,low,threshold,0.8,52,492.456581
+validation,11,low,threshold,0.78,52,491.325571
+validation,11,low,threshold,0.76,52,489.75015
+validation,11,low,threshold,0.74,52,492.97521
+validation,11,low,threshold,0.72,52,492.532001
+validation,11,low,threshold,0.7,52,489.511869
+validation,11,low,threshold,0.68,52,468.117188
+validation,11,low,threshold,0.66,52,466.408954
+validation,11,low,threshold,0.64,52,465.826773
+validation,11,low,threshold,0.62,52,465.874249
+validation,11,low,threshold,0.6,52,460.508714
+validation,11,high,calendar,100 100 100 100 100 100,41,496.097561
+validation,11,high,calendar,100 100 100 100 100 90,41,513.793826
+validation,11,high,calendar,100 100 100 100 100 80,41,526.54154
+validation,11,high,calendar,100 100 100 100 100 67,41,537.036585
+validation,11,high,calendar,100 100 100 100 90 90,41,530.644055
+validation,11,high,calendar,100 100 100 100 90 80,41,542.248476
+validation,11,high,calendar,100 100 100 100 90 67,41,551.509337
+validation,11,high,calendar,100 100 100 100 80 80,41,551.945503
+validation,11,high,calendar,100 100 100 100 80 67,41,559.69436
+validation,11,high,calendar,100 100 100 100 67 67,41,560.405488
+validation,11,high,calendar,100 100 100 90 90 90,41,543.888148
+validation,11,high,calendar,100 100 100 90 90 80,41,554.266387
+validation,11,high,calendar,100 100 100 90 90 67,41,561.767912
+validation,11,high,calendar,100 100 100 90 80 80,41,562.189405
+validation,11,high,calendar,100 100 100 90 67 67,41,569.05202
+validation,11,high,calendar,100 100 100 80 80 80,41,561.338605
+validation,11,high,calendar,100 100 100 80 80 67,41,566.24295
+validation,11,high,calendar,100 100 100 80 67 67,41,565.95484
+validation,11,high,calendar,100 100 100 67 67 67,41,549.256098
+validation,11,high,calendar,100 100 90 90 90 90,41,550.281059
+validation,11,high,calendar,100 100 90 90 90 80,41,558.19455
+validation,11,high,calendar,100 100 90 90 90 67,41,563.860328
+validation,11,high,calendar,100 100 90 90 80 80,41,564.495998
+validation,11,high,calendar,100 100 90 90 67 67,41,568.93388
+validation,11,high,calendar,100 100 90 80 80 80,41,562.865854
+validation,11,high,calendar,100 100 90 67 67 67,41,550.564215
+validation,11,high,calendar,100 100 80 80 80 80,41,549.589367
+validation,11,high,calendar,100 100 80 80 80 67,41,552.201791
+validation,11,high,calendar,100 100 80 80 67 67,41,551.60747
+validation,11,high,calendar,100 100 80 67 67 67,41,538.612995
+validation,11,high,calendar,100 100 67 67 67 67,41,506.862805
+validation,11,high,calendar,100 90 90 90 90 90,41,534.395008
+validation,11,high,calendar,100 90 90 90 90 80,41,540.459223
+validation,11,high,calendar,100 90 90 90 90 67,41,544.771341
+validation,11,high,calendar,100 90 90 90 80 80,41,545.342988
+validation,11,high,calendar,100 90 90 90 67 67,41,548.318598
+validation,11,high,calendar,100 90 90 80 80 80,41,542.900152
+validation,11,high,calendar,100 90 90 67 67 67,41,531.341273
+validation,11,high,calendar,100 90 80 80 80 80,41,529.841845
+validation,11,high,calendar,100 90 67 67 67 67,41,491.428163
+validation,11,high,calendar,100 80 80 80 80 80,41,495.358232
+validation,11,high,calendar,100 80 80 80 80 67,41,496.79154
+validation,11,high,calendar,100 80 80 80 67 67,41,496.286585
+validation,11,high,calendar,100 80 80 67 67 67,41,486.851562
+validation,11,high,calendar,100 80 67 67 67 67,41,461.485137
+validation,11,high,calendar,100 67 67 67 67 67,41,404.547256
+validation,11,high,calendar,90 90 90 90 90 90,41,513.216463
+validation,11,high,calendar,90 90 90 90 90 80,41,518.056402
+validation,11,high,calendar,90 90 90 90 90 67,41,521.311357
+validation,11,high,calendar,90 90 90 90 80 80,41,521.768293
+validation,11,high,calendar,90 90 90 90 67 67,41,523.771913
+validation,11,high,calendar,90 90 90 80 80 80,41,519.005335
+validation,11,high,calendar,90 90 90 67 67 67,41,508.974466
+validation,11,high,calendar,90 90 80 80 80 80,41,506.740663
+validation,11,high,calendar,90 90 67 67 67 67,41,473.106517
+validation,11,high,calendar,90 80 80 80 80 80,41,473.366997
+validation,11,high,calendar,90 67 67 67 67 67,41,391.107851
+validation,11,high,calendar,80 80 80 80 80 80,41,433.958651
+validation,11,high,calendar,80 80 80 80 80 67,41,434.817645
+validation,11,high,calendar,80 80 80 80 67 67,41,434.651867
+validation,11,high,calendar,80 80 80 67 67 67,41,428.671684
+validation,11,high,calendar,80 80 67 67 67 67,41,410.309832
+validation,11,high,calendar,80 67 67 67 67 67,41,360.793826
+validation,11,high,calendar,67 67 67 67 67 67,41,296.739329
+validation,11,high,threshold,1.86,41,513.770198
+validation,11,high,threshold,1.84,41,513.770198
+validation,11,high,threshold,1.82,41,513.770198
+validation,11,high,threshold,1.8,41,513.770198
+validation,11,high,threshold,1.78,41,513.770198
+validation,11,high,threshold,1.76,41,513.770198
+validation,11,high,threshold,1.74,41,513.770198
+validation,11,high,threshold,1.72,41,513.770198
+validation,11,high,threshold,1.7,41,513.770198
+validation,11,high,threshold,1.68,41,513.770198
+validation,11,high,threshold,1.66,41,513.770198
+validation,11,high,threshold,1.64,41,513.770198
+validation,11,high,threshold,1.62,41,515.348704
+validation,11,high,threshold,1.6,41,525.692454
+validation,11,high,threshold,1.58,41,525.692454
+validation,11,high,threshold,1.56,41,525.692454
+validation,11,high,threshold,1.54,41,525.692454
+validation,11,high,threshold,1.52,41,525.692454
+validation,11,high,threshold,1.5,41,525.692454
+validation,11,high,threshold,1.48,41,527.367188
+validation,11,high,threshold,1.46,41,527.367188
+validation,11,high,threshold,1.44,41,527.367188
+validation,11,high,threshold,1.42,41,527.367188
+validation,11,high,threshold,1.4,41,527.367188
+validation,11,high,threshold,1.38,41,527.367188
+validation,11,high,threshold,1.36,41,528.425686
+validation,11,high,threshold,1.34,41,528.425686
+validation,11,high,threshold,1.32,41,533.252096
+validation,11,high,threshold,1.3,41,533.252096
+validation,11,high,threshold,1.28,41,535.818788
+validation,11,high,threshold,1.26,41,535.818788
+validation,11,high,threshold,1.24,41,535.818788
+validation,11,high,threshold,1.22,41,535.818788
+validation,11,high,threshold,1.2,41,535.818788
+validation,11,high,threshold,1.18,41,536.020008
+validation,11,high,threshold,1.16,41,536.020008
+validation,11,high,threshold,1.14,41,536.020008
+validation,11,high,threshold,1.12,41,536.020008
+validation,11,high,threshold,1.1,41,538.481326
+validation,11,high,threshold,1.08,41,538.481326
+validation,11,high,threshold,1.06,41,540.845655
+validation,11,high,threshold,1.04,41,540.845655
+validation,11,high,threshold,1.02,41,540.847942
+validation,11,high,threshold,1.0,41,540.847942
+validation,11,high,threshold,0.98,41,542.011242
+validation,11,high,threshold,0.96,41,542.140816
+validation,11,high,threshold,0.94,41,540.841273
+validation,11,high,threshold,0.92,41,547.776296
+validation,11,high,threshold,0.9,41,547.776296
+validation,11,high,threshold,0.88,41,548.916349
+validation,11,high,threshold,0.86,41,551.838986
+validation,11,high,threshold,0.84,41,551.838986
+validation,11,high,threshold,0.82,41,549.855564
+validation,11,high,threshold,0.8,41,551.754192
+validation,11,high,threshold,0.78,41,551.076791
+validation,11,high,threshold,0.76,41,554.406822
+validation,11,high,threshold,0.74,41,559.955983
+validation,11,high,threshold,0.72,41,560.135671
+validation,11,high,threshold,0.7,41,560.135671
+validation,11,high,threshold,0.68,41,563.602134
+validation,11,high,threshold,0.66,41,563.047066
+validation,11,high,threshold,0.64,41,563.124238
+validation,11,high,threshold,0.62,41,563.124238
+validation,11,high,threshold,0.6,41,566.698171
+validation,17,pooled,calendar,100 100 100 100 100 100,93,454.354839
+validation,17,pooled,calendar,100 100 100 100 100 90,93,476.88172
+validation,17,pooled,calendar,100 100 100 100 100 80,93,492.050991
+validation,17,pooled,calendar,100 100 100 100 100 67,93,503.050403
+validation,17,pooled,calendar,100 100 100 100 90 90,93,508.257728
+validation,17,pooled,calendar,100 100 100 100 90 80,93,522.1812
+validation,17,pooled,calendar,100 100 100 100 90 67,93,532.272765
+validation,17,pooled,calendar,100 100 100 100 80 80,93,540.9396
+validation,17,pooled,calendar,100 100 100 100 80 67,93,550.220262
+validation,17,pooled,calendar,100 100 100 100 67 67,93,557.639113
+validation,17,pooled,calendar,100 100 100 90 90 90,93,532.150958
+validation,17,pooled,calendar,100 100 100 90 90 80,93,545.076025
+validation,17,pooled,calendar,100 100 100 90 90 67,93,554.101731
+validation,17,pooled,calendar,100 100 100 90 80 80,93,562.310988
+validation,17,pooled,calendar,100 100 100 90 67 67,93,577.493952
+validation,17,pooled,calendar,100 100 100 80 80 80,93,567.706653
+validation,17,pooled,calendar,100 100 100 80 80 67,93,575.428511
+validation,17,pooled,calendar,100 100 100 80 67 67,93,581.518565
+validation,17,pooled,calendar,100 100 100 67 67 67,93,565.453629
+validation,17,pooled,calendar,100 100 90 90 90 90,93,557.450857
+validation,17,pooled,calendar,100 100 90 90 90 80,93,569.295615
+validation,17,pooled,calendar,100 100 90 90 90 67,93,577.513777
+validation,17,pooled,calendar,100 100 90 90 80 80,93,585.213374
+validation,17,pooled,calendar,100 100 90 90 67 67,93,598.988659
+validation,17,pooled,calendar,100 100 90 80 80 80,93,589.018817
+validation,17,pooled,calendar,100 100 90 67 67 67,93,585.12164
+validation,17,pooled,calendar,100 100 80 80 80 80,93,592.590726
+validation,17,pooled,calendar,100 100 80 80 80 67,93,599.152806
+validation,17,pooled,calendar,100 100 80 80 67 67,93,603.887349
+validation,17,pooled,calendar,100 100 80 67 67 67,93,587.114331
+validation,17,pooled,calendar,100 100 67 67 67 67,93,563.328629
+validation,17,pooled,calendar,100 90 90 90 90 90,93,568.483703
+validation,17,pooled,calendar,100 90 90 90 90 80,93,579.503108
+validation,17,pooled,calendar,100 90 90 90 90 67,93,587.107611
+validation,17,pooled,calendar,100 90 90 90 80 80,93,594.136845
+validation,17,pooled,calendar,100 90 90 90 67 67,93,606.556452
+validation,17,pooled,calendar,100 90 90 80 80 80,93,596.701529
+validation,17,pooled,calendar,100 90 90 67 67 67,93,591.508233
+validation,17,pooled,calendar,100 90 80 80 80 80,93,598.038054
+validation,17,pooled,calendar,100 90 67 67 67 67,93,566.093498
+validation,17,pooled,calendar,100 80 80 80 80 80,93,585.097446
+validation,17,pooled,calendar,100 80 80 80 80 67,93,590.782342
+validation,17,pooled,calendar,100 80 80 80 67 67,93,594.119708
+validation,17,pooled,calendar,100 80 80 67 67 67,93,577.111475
+validation,17,pooled,calendar,100 80 67 67 67 67,93,550.781418
+validation,17,pooled,calendar,100 67 67 67 67 67,93,504.227823
+validation,17,pooled,calendar,90 90 90 90 90 90,93,575.614079
+validation,17,pooled,calendar,90 90 90 90 90 80,93,585.93876
+validation,17,pooled,calendar,90 90 90 90 90 67,93,593.22547
+validation,17,pooled,calendar,90 90 90 90 80 80,93,599.402302
+validation,17,pooled,calendar,90 90 90 90 67 67,93,610.896085
+validation,17,pooled,calendar,90 90 90 80 80 80,93,601.08997
+validation,17,pooled,calendar,90 90 90 67 67 67,93,595.021673
+validation,17,pooled,calendar,90 90 80 80 80 80,93,600.920699
+validation,17,pooled,calendar,90 90 67 67 67 67,93,567.064936
+validation,17,pooled,calendar,90 80 80 80 80 80,93,585.711526
+validation,17,pooled,calendar,90 67 67 67 67 67,93,502.133401
+validation,17,pooled,calendar,80 80 80 80 80 80,93,568.516045
+validation,17,pooled,calendar,80 80 80 80 80 67,93,572.911374
+validation,17,pooled,calendar,80 80 80 80 67 67,93,575.202705
+validation,17,pooled,calendar,80 80 80 67 67 67,93,559.011929
+validation,17,pooled,calendar,80 80 67 67 67 67,93,532.598538
+validation,17,pooled,calendar,80 67 67 67 67 67,93,483.533434
+validation,17,pooled,calendar,67 67 67 67 67 67,93,433.735887
+validation,17,low,calendar,100 100 100 100 100 100,52,371.826923
+validation,17,low,calendar,100 100 100 100 100 90,52,389.136869
+validation,17,low,calendar,100 100 100 100 100 80,52,399.899339
+validation,17,low,calendar,100 100 100 100 100 67,52,406.121394
+validation,17,low,calendar,100 100 100 100 90 90,52,423.306791
+validation,17,low,calendar,100 100 100 100 90 80,52,433.22491
+validation,17,low,calendar,100 100 100 100 90 67,52,438.810847
+validation,17,low,calendar,100 100 100 100 80 80,52,454.522236
+validation,17,low,calendar,100 100 100 100 80 67,52,459.48753
+validation,17,low,calendar,100 100 100 100 67 67,52,471.201923
+validation,17,low,calendar,100 100 100 90 90 90,52,447.986028
+validation,17,low,calendar,100 100 100 90 90 80,52,457.300931
+validation,17,low,calendar,100 100 100 90 90 67,52,462.007812
+validation,17,low,calendar,100 100 100 90 80 80,52,476.639123
+validation,17,low,calendar,100 100 100 90 67 67,52,490.978215
+validation,17,low,calendar,100 100 100 80 80 80,52,483.461538
+validation,17,low,calendar,100 100 100 80 80 67,52,487.31265
+validation,17,low,calendar,100 100 100 80 67 67,52,496.259465
+validation,17,low,calendar,100 100 100 67 67 67,52,483.191106
+validation,17,low,calendar,100 100 90 90 90 90,52,477.769681
+validation,17,low,calendar,100 100 90 90 90 80,52,486.017879
+validation,17,low,calendar,100 100 90 90 90 67,52,490.124549
+validation,17,low,calendar,100 100 90 90 80 80,52,503.382662
+validation,17,low,calendar,100 100 90 90 67 67,52,516.11899
+validation,17,low,calendar,100 100 90 80 80 80,52,508.369892
+validation,17,low,calendar,100 100 90 67 67 67,52,506.210186
+validation,17,low,calendar,100 100 80 80 80 80,52,518.158804
+validation,17,low,calendar,100 100 80 80 80 67,52,521.611629
+validation,17,low,calendar,100 100 80 80 67 67,52,528.61884
+validation,17,low,calendar,100 100 80 67 67 67,52,514.141076
+validation,17,low,calendar,100 100 67 67 67 67,52,500.740385
+validation,17,low,calendar,100 90 90 90 90 90,52,497.426382
+validation,17,low,calendar,100 90 90 90 90 80,52,505.013522
+validation,17,low,calendar,100 90 90 90 90 67,52,508.778245
+validation,17,low,calendar,100 90 90 90 80 80,52,520.584435
+validation,17,low,calendar,100 90 90 90 67 67,52,531.849459
+validation,17,low,calendar,100 90 90 80 80 80,52,523.865685
+validation,17,low,calendar,100 90 90 67 67 67,52,520.295523
+validation,17,low,calendar,100 90 80 80 80 80,52,531.159856
+validation,17,low,calendar,100 90 67 67 67 67,52,510.657151
+validation,17,low,calendar,100 80 80 80 80 80,52,526.975661
+validation,17,low,calendar,100 80 80 80 80 67,52,530.702825
+validation,17,low,calendar,100 80 80 80 67 67,52,536.138672
+validation,17,low,calendar,100 80 80 67 67 67,52,520.490835
+validation,17,low,calendar,100 80 67 67 67 67,52,503.385817
+validation,17,low,calendar,100 67 67 67 67 67,52,467.682692
+validation,17,low,calendar,90 90 90 90 90 90,52,511.334135
+validation,17,low,calendar,90 90 90 90 90 80,52,518.528395
+validation,17,low,calendar,90 90 90 90 90 67,52,522.332031
+validation,17,low,calendar,90 90 90 90 80 80,52,532.827524
+validation,17,low,calendar,90 90 90 90 67 67,52,543.179688
+validation,17,low,calendar,90 90 90 80 80 80,52,534.929387
+validation,17,low,calendar,90 90 90 67 67 67,52,530.114183
+validation,17,low,calendar,90 90 80 80 80 80,52,540.543119
+validation,17,low,calendar,90 90 67 67 67 67,52,517.307993
+validation,17,low,calendar,90 80 80 80 80 80,52,534.317157
+validation,17,low,calendar,90 67 67 67 67 67,52,471.028696
+validation,17,low,calendar,80 80 80 80 80 80,52,525.682091
+validation,17,low,calendar,80 80 80 80 80 67,52,528.929988
+validation,17,low,calendar,80 80 80 80 67 67,52,533.11854
+validation,17,low,calendar,80 80 80 67 67 67,52,517.19997
+validation,17,low,calendar,80 80 67 67 67 67,52,498.248798
+validation,17,low,calendar,80 67 67 67 67 67,52,459.389123
+validation,17,low,calendar,67 67 67 67 67 67,52,419.246394
+validation,17,low,threshold,1.86,52,470.833684
+validation,17,low,threshold,1.84,52,470.833684
+validation,17,low,threshold,1.82,52,472.339994
+validation,17,low,threshold,1.8,52,472.339994
+validation,17,low,threshold,1.78,52,479.59976
+validation,17,low,threshold,1.76,52,479.59976
+validation,17,low,threshold,1.74,52,480.230619
+validation,17,low,threshold,1.72,52,481.338041
+validation,17,low,threshold,1.7,52,481.338041
+validation,17,low,threshold,1.68,52,484.482121
+validation,17,low,threshold,1.66,52,487.630258
+validation,17,low,threshold,1.64,52,487.553636
+validation,17,low,threshold,1.62,52,492.243239
+validation,17,low,threshold,1.6,52,492.243239
+validation,17,low,threshold,1.58,52,495.392428
+validation,17,low,threshold,1.56,52,498.221004
+validation,17,low,threshold,1.54,52,499.00015
+validation,17,low,threshold,1.52,52,503.274489
+validation,17,low,threshold,1.5,52,503.274489
+validation,17,low,threshold,1.48,52,506.255258
+validation,17,low,threshold,1.46,52,506.255258
+validation,17,low,threshold,1.44,52,507.791466
+validation,17,low,threshold,1.42,52,513.803335
+validation,17,low,threshold,1.4,52,513.803335
+validation,17,low,threshold,1.38,52,520.078275
+validation,17,low,threshold,1.36,52,520.349459
+validation,17,low,threshold,1.34,52,518.98152
+validation,17,low,threshold,1.32,52,519.405349
+validation,17,low,threshold,1.3,52,522.645583
+validation,17,low,threshold,1.28,52,526.528696
+validation,17,low,threshold,1.26,52,526.528696
+validation,17,low,threshold,1.24,52,527.809044
+validation,17,low,threshold,1.22,52,533.180589
+validation,17,low,threshold,1.2,52,537.333984
+validation,17,low,threshold,1.18,52,540.277494
+validation,17,low,threshold,1.16,52,544.284856
+validation,17,low,threshold,1.14,52,544.75646
+validation,17,low,threshold,1.12,52,545.103966
+validation,17,low,threshold,1.1,52,545.103966
+validation,17,low,threshold,1.08,52,548.88131
+validation,17,low,threshold,1.06,52,547.561899
+validation,17,low,threshold,1.04,52,555.752404
+validation,17,low,threshold,1.02,52,556.845703
+validation,17,low,threshold,1.0,52,556.845703
+validation,17,low,threshold,0.98,52,557.766677
+validation,17,low,threshold,0.96,52,555.533804
+validation,17,low,threshold,0.94,52,557.615986
+validation,17,low,threshold,0.92,52,557.615986
+validation,17,low,threshold,0.9,52,553.389724
+validation,17,low,threshold,0.88,52,554.298227
+validation,17,low,threshold,0.86,52,556.250451
+validation,17,low,threshold,0.84,52,532.738732
+validation,17,low,threshold,0.82,52,532.738732
+validation,17,low,threshold,0.8,52,525.3747
+validation,17,low,threshold,0.78,52,523.557392
+validation,17,low,threshold,0.76,52,513.560998
+validation,17,low,threshold,0.74,52,512.04402
+validation,17,low,threshold,0.72,52,512.04402
+validation,17,low,threshold,0.7,52,419.246394
+validation,17,low,threshold,0.68,52,419.246394
+validation,17,low,threshold,0.66,52,419.246394
+validation,17,low,threshold,0.64,52,419.246394
+validation,17,low,threshold,0.62,52,419.246394
+validation,17,low,threshold,0.6,52,419.246394
+validation,17,high,calendar,100 100 100 100 100 100,41,559.02439
+validation,17,high,calendar,100 100 100 100 100 90,41,588.167873
+validation,17,high,calendar,100 100 100 100 100 80,41,608.926258
+validation,17,high,calendar,100 100 100 100 100 67,41,625.984756
+validation,17,high,calendar,100 100 100 100 90 90,41,616.000381
+validation,17,high,calendar,100 100 100 100 90 80,41,635.003811
+validation,17,high,calendar,100 100 100 100 90 67,41,650.809832
+validation,17,high,calendar,100 100 100 100 80 80,41,650.542111
+validation,17,high,calendar,100 100 100 100 80 67,41,665.295922
+validation,17,high,calendar,100 100 100 100 67 67,41,667.266768
+validation,17,high,calendar,100 100 100 90 90 90,41,638.896723
+validation,17,high,calendar,100 100 100 90 90 80,41,656.400534
+validation,17,high,calendar,100 100 100 90 90 67,41,670.903773
+validation,17,high,calendar,100 100 100 90 80 80,41,670.967988
+validation,17,high,calendar,100 100 100 90 67 67,41,687.221227
+validation,17,high,calendar,100 100 100 80 80 80,41,674.554116
+validation,17,high,calendar,100 100 100 80 80 67,41,687.185213
+validation,17,high,calendar,100 100 100 80 67 67,41,689.652058
+validation,17,high,calendar,100 100 100 67 67 67,41,669.786585
+validation,17,high,calendar,100 100 90 90 90 90,41,658.509909
+validation,17,high,calendar,100 100 90 90 90 80,41,674.916159
+validation,17,high,calendar,100 100 90 90 90 67,41,688.348895
+validation,17,high,calendar,100 100 90 90 80 80,41,688.998666
+validation,17,high,calendar,100 100 90 90 67 67,41,704.091654
+validation,17,high,calendar,100 100 90 80 80 80,41,691.305259
+validation,17,high,calendar,100 100 90 67 67 67,41,685.204459
+validation,17,high,calendar,100 100 80 80 80 80,41,686.992188
+validation,17,high,calendar,100 100 80 80 80 67,41,697.497713
+validation,17,high,calendar,100 100 80 80 67 67,41,699.349848
+validation,17,high,calendar,100 100 80 67 67 67,41,679.665777
+validation,17,high,calendar,100 100 67 67 67 67,41,642.708841
+validation,17,high,calendar,100 90 90 90 90 90,41,658.605183
+validation,17,high,calendar,100 90 90 90 90 80,41,673.977706
+validation,17,high,calendar,100 90 90 90 90 67,41,686.452172
+validation,17,high,calendar,100 90 90 90 80 80,41,687.422828
+validation,17,high,calendar,100 90 90 90 67 67,41,701.306784
+validation,17,high,calendar,100 90 90 80 80 80,41,689.078697
+validation,17,high,calendar,100 90 90 67 67 67,41,681.826791
+validation,17,high,calendar,100 90 80 80 80 80,41,682.859184
+validation,17,high,calendar,100 90 67 67 67 67,41,636.403011
+validation,17,high,calendar,100 80 80 80 80 80,41,658.812881
+validation,17,high,calendar,100 80 80 80 80 67,41,666.980755
+validation,17,high,calendar,100 80 80 80 67 67,41,667.656631
+validation,17,high,calendar,100 80 80 67 67 67,41,648.923018
+validation,17,high,calendar,100 80 67 67 67 67,41,610.892912
+validation,17,high,calendar,100 67 67 67 67 67,41,550.577744
+validation,17,high,calendar,90 90 90 90 90 90,41,657.139863
+validation,17,high,calendar,90 90 90 90 90 80,41,671.434832
+validation,17,high,calendar,90 90 90 90 90 67,41,683.139101
+validation,17,high,calendar,90 90 90 90 80 80,41,683.838605
+validation,17,high,calendar,90 90 90 90 67 67,41,696.780297
+validation,17,high,calendar,90 90 90 80 80 80,41,685.000953
+validation,17,high,calendar,90 90 90 67 67 67,41,677.343369
+validation,17,high,calendar,90 90 80 80 80 80,41,677.497142
+validation,17,high,calendar,90 90 67 67 67 67,41,630.171303
+validation,17,high,calendar,90 80 80 80 80 80,41,650.894627
+validation,17,high,calendar,90 67 67 67 67 67,41,541.58327
+validation,17,high,calendar,80 80 80 80 80 80,41,622.842035
+validation,17,high,calendar,80 80 80 80 80 67,41,628.692645
+validation,17,high,calendar,80 80 80 80 67 67,41,628.577744
+validation,17,high,calendar,80 80 80 67 67 67,41,612.04173
+validation,17,high,calendar,80 80 67 67 67 67,41,576.164062
+validation,17,high,calendar,80 67 67 67 67 67,41,514.155488
+validation,17,high,calendar,67 67 67 67 67 67,41,452.112805
+validation,17,high,threshold,1.86,41,632.682736
+validation,17,high,threshold,1.84,41,638.470274
+validation,17,high,threshold,1.82,41,638.470274
+validation,17,high,threshold,1.8,41,638.470274
+validation,17,high,threshold,1.78,41,640.504192
+validation,17,high,threshold,1.76,41,640.504192
+validation,17,high,threshold,1.74,41,640.504192
+validation,17,high,threshold,1.72,41,641.777248
+validation,17,high,threshold,1.7,41,641.777248
+validation,17,high,threshold,1.68,41,641.777248
+validation,17,high,threshold,1.66,41,641.777248
+validation,17,high,threshold,1.64,41,641.777248
+validation,17,high,threshold,1.62,41,648.758194
+validation,17,high,threshold,1.6,41,650.967988
+validation,17,high,threshold,1.58,41,650.967988
+validation,17,high,threshold,1.56,41,650.967988
+validation,17,high,threshold,1.54,41,650.967988
+validation,17,high,threshold,1.52,41,652.914825
+validation,17,high,threshold,1.5,41,652.914825
+validation,17,high,threshold,1.48,41,660.386623
+validation,17,high,threshold,1.46,41,660.167492
+validation,17,high,threshold,1.44,41,660.167492
+validation,17,high,threshold,1.42,41,660.167492
+validation,17,high,threshold,1.4,41,662.100419
+validation,17,high,threshold,1.38,41,662.100419
+validation,17,high,threshold,1.36,41,668.568979
+validation,17,high,threshold,1.34,41,668.568979
+validation,17,high,threshold,1.32,41,671.328316
+validation,17,high,threshold,1.3,41,672.914634
+validation,17,high,threshold,1.28,41,676.277058
+validation,17,high,threshold,1.26,41,676.277058
+validation,17,high,threshold,1.24,41,676.277058
+validation,17,high,threshold,1.22,41,681.514291
+validation,17,high,threshold,1.2,41,684.249047
+validation,17,high,threshold,1.18,41,689.791921
+validation,17,high,threshold,1.16,41,689.791921
+validation,17,high,threshold,1.14,41,690.468178
+validation,17,high,threshold,1.12,41,692.137957
+validation,17,high,threshold,1.1,41,695.623857
+validation,17,high,threshold,1.08,41,698.567264
+validation,17,high,threshold,1.06,41,699.377096
+validation,17,high,threshold,1.04,41,700.094703
+validation,17,high,threshold,1.02,41,700.54497
+validation,17,high,threshold,1.0,41,709.428354
+validation,17,high,threshold,0.98,41,714.96189
+validation,17,high,threshold,0.96,41,712.345465
+validation,17,high,threshold,0.94,41,716.11109
+validation,17,high,threshold,0.92,41,717.681402
+validation,17,high,threshold,0.9,41,715.432927
+validation,17,high,threshold,0.88,41,715.689024
+validation,17,high,threshold,0.86,41,718.277439
+validation,17,high,threshold,0.84,41,719.726562
+validation,17,high,threshold,0.82,41,695.421875
+validation,17,high,threshold,0.8,41,694.77096
+validation,17,high,threshold,0.78,41,695.163872
+validation,17,high,threshold,0.76,41,690.96875
+validation,17,high,threshold,0.74,41,692.990663
+validation,17,high,threshold,0.72,41,693.83327
+validation,17,high,threshold,0.7,41,688.385671
+validation,17,high,threshold,0.68,41,688.023056
+validation,17,high,threshold,0.66,41,623.273438
+validation,17,high,threshold,0.64,41,622.689977
+validation,17,high,threshold,0.62,41,613.78487
+validation,17,high,threshold,0.6,41,612.70141
+validation,24,pooled,calendar,100 100 100 100 100 100,93,269.193548
+validation,24,pooled,calendar,100 100 100 100 100 90,93,296.656166
+validation,24,pooled,calendar,100 100 100 100 100 80,93,315.31292
+validation,24,pooled,calendar,100 100 100 100 100 67,93,329.074597
+validation,24,pooled,calendar,100 100 100 100 90 90,93,338.376176
+validation,24,pooled,calendar,100 100 100 100 90 80,93,356.820817
+validation,24,pooled,calendar,100 100 100 100 90 67,93,370.330561
+validation,24,pooled,calendar,100 100 100 100 80 80,93,385.523353
+validation,24,pooled,calendar,100 100 100 100 80 67,93,398.789315
+validation,24,pooled,calendar,100 100 100 100 67 67,93,416.211694
+validation,24,pooled,calendar,100 100 100 90 90 90,93,376.893481
+validation,24,pooled,calendar,100 100 100 90 90 80,93,394.984039
+validation,24,pooled,calendar,100 100 100 90 90 67,93,408.086946
+validation,24,pooled,calendar,100 100 100 90 80 80,93,422.34039
+validation,24,pooled,calendar,100 100 100 90 67 67,93,451.156502
+validation,24,pooled,calendar,100 100 100 80 80 80,93,442.891885
+validation,24,pooled,calendar,100 100 100 80 80 67,93,455.44002
+validation,24,pooled,calendar,100 100 100 80 67 67,93,470.048135
+validation,24,pooled,calendar,100 100 100 67 67 67,93,470.014113
+validation,24,pooled,calendar,100 100 90 90 90 90,93,422.230763
+validation,24,pooled,calendar,100 100 90 90 90 80,93,439.84963
+validation,24,pooled,calendar,100 100 90 90 90 67,93,452.619372
+validation,24,pooled,calendar,100 100 90 90 80 80,93,465.93372
+validation,24,pooled,calendar,100 100 90 90 67 67,93,493.298807
+validation,24,pooled,calendar,100 100 90 80 80 80,93,484.719002
+validation,24,pooled,calendar,100 100 90 67 67 67,93,508.534862
+validation,24,pooled,calendar,100 100 80 80 80 80,93,508.688676
+validation,24,pooled,calendar,100 100 80 80 80 67,93,520.585181
+validation,24,pooled,calendar,100 100 80 80 67 67,93,532.908014
+validation,24,pooled,calendar,100 100 80 67 67 67,93,529.03881
+validation,24,pooled,calendar,100 100 67 67 67 67,93,528.370968
+validation,24,pooled,calendar,100 90 90 90 90 90,93,455.478411
+validation,24,pooled,calendar,100 90 90 90 90 80,93,472.576445
+validation,24,pooled,calendar,100 90 90 90 90 67,93,485.121136
+validation,24,pooled,calendar,100 90 90 90 80 80,93,497.50084
+validation,24,pooled,calendar,100 90 90 90 67 67,93,523.460265
+validation,24,pooled,calendar,100 90 90 80 80 80,93,514.727823
+validation,24,pooled,calendar,100 90 90 67 67 67,93,535.299647
+validation,24,pooled,calendar,100 90 80 80 80 80,93,536.72631
+validation,24,pooled,calendar,100 90 67 67 67 67,93,550.456065
+validation,24,pooled,calendar,100 80 80 80 80 80,93,545.997564
+validation,24,pooled,calendar,100 80 80 80 80 67,93,556.842826
+validation,24,pooled,calendar,100 80 80 80 67 67,93,567.565776
+validation,24,pooled,calendar,100 80 80 67 67 67,93,559.804688
+validation,24,pooled,calendar,100 80 67 67 67 67,93,553.567204
+validation,24,pooled,calendar,100 67 67 67 67 67,93,529.419355
+validation,24,pooled,calendar,90 90 90 90 90 90,93,485.744288
+validation,24,pooled,calendar,90 90 90 90 90 80,93,502.282006
+validation,24,pooled,calendar,90 90 90 90 90 67,93,514.577117
+validation,24,pooled,calendar,90 90 90 90 80 80,93,526.015625
+validation,24,pooled,calendar,90 90 90 90 67 67,93,550.724882
+validation,24,pooled,calendar,90 90 90 80 80 80,93,541.911962
+validation,24,pooled,calendar,90 90 90 67 67 67,93,559.368784
+validation,24,pooled,calendar,90 90 80 80 80 80,93,561.896841
+validation,24,pooled,calendar,90 90 67 67 67 67,93,569.473202
+validation,24,pooled,calendar,90 80 80 80 80 80,93,568.682796
+validation,24,pooled,calendar,90 67 67 67 67 67,93,543.262433
+validation,24,pooled,calendar,80 80 80 80 80 80,93,574.265373
+validation,24,pooled,calendar,80 80 80 80 80 67,93,583.914987
+validation,24,pooled,calendar,80 80 80 80 67 67,93,592.949345
+validation,24,pooled,calendar,80 80 80 67 67 67,93,581.832829
+validation,24,pooled,calendar,80 80 67 67 67 67,93,570.102319
+validation,24,pooled,calendar,80 67 67 67 67 67,93,540.00168
+validation,24,pooled,calendar,67 67 67 67 67 67,93,508.808468
+validation,24,low,calendar,100 100 100 100 100 100,52,141.634615
+validation,24,low,calendar,100 100 100 100 100 90,52,161.382212
+validation,24,low,calendar,100 100 100 100 100 80,52,174.185697
+validation,24,low,calendar,100 100 100 100 100 67,52,182.112981
+validation,24,low,calendar,100 100 100 100 90 90,52,202.892127
+validation,24,low,calendar,100 100 100 100 90 80,52,215.585186
+validation,24,low,calendar,100 100 100 100 90 67,52,223.434044
+validation,24,low,calendar,100 100 100 100 80 80,52,245.190805
+validation,24,low,calendar,100 100 100 100 80 67,52,252.897536
+validation,24,low,calendar,100 100 100 100 67 67,52,274.489183
+validation,24,low,calendar,100 100 100 90 90 90,52,238.159555
+validation,24,low,calendar,100 100 100 90 90 80,52,250.740685
+validation,24,low,calendar,100 100 100 90 90 67,52,258.419621
+validation,24,low,calendar,100 100 100 90 80 80,52,279.553035
+validation,24,low,calendar,100 100 100 90 67 67,52,307.972356
+validation,24,low,calendar,100 100 100 80 80 80,52,300.341046
+validation,24,low,calendar,100 100 100 80 80 67,52,307.902945
+validation,24,low,calendar,100 100 100 80 67 67,52,327.872746
+validation,24,low,calendar,100 100 100 67 67 67,52,332.53125
+validation,24,low,calendar,100 100 90 90 90 90,52,284.236779
+validation,24,low,calendar,100 100 90 90 90 80,52,296.603816
+validation,24,low,calendar,100 100 90 90 90 67,52,304.148588
+validation,24,low,calendar,100 100 90 90 80 80,52,324.806941
+validation,24,low,calendar,100 100 90 90 67 67,52,352.184796
+validation,24,low,calendar,100 100 90 80 80 80,52,344.442608
+validation,24,low,calendar,100 100 90 67 67 67,52,374.114483
+validation,24,low,calendar,100 100 80 80 80 80,52,373.472806
+validation,24,low,calendar,100 100 80 80 80 67,52,380.721905
+validation,24,low,calendar,100 100 80 80 67 67,52,398.955078
+validation,24,low,calendar,100 100 80 67 67 67,52,400.537109
+validation,24,low,calendar,100 100 67 67 67 67,52,411.34976
+validation,24,low,calendar,100 90 90 90 90 90,52,323.855919
+validation,24,low,calendar,100 90 90 90 90 80,52,336.065204
+validation,24,low,calendar,100 90 90 90 90 67,52,343.617037
+validation,24,low,calendar,100 90 90 90 80 80,52,363.481821
+validation,24,low,calendar,100 90 90 90 67 67,52,390.033654
+validation,24,low,calendar,100 90 90 80 80 80,52,382.261118
+validation,24,low,calendar,100 90 90 67 67 67,52,409.319261
+validation,24,low,calendar,100 90 80 80 80 80,52,410.08113
+validation,24,low,calendar,100 90 67 67 67 67,52,442.26247
+validation,24,low,calendar,100 80 80 80 80 80,52,428.996394
+validation,24,low,calendar,100 80 80 80 80 67,52,435.591797
+validation,24,low,calendar,100 80 80 80 67 67,52,451.699369
+validation,24,low,calendar,100 80 80 67 67 67,52,449.314453
+validation,24,low,calendar,100 80 67 67 67 67,52,454.87485
+validation,24,low,calendar,100 67 67 67 67 67,52,442.954327
+validation,24,low,calendar,90 90 90 90 90 90,52,359.158654
+validation,24,low,calendar,90 90 90 90 90 80,52,371.150841
+validation,24,low,calendar,90 90 90 90 90 67,52,378.590895
+validation,24,low,calendar,90 90 90 90 80 80,52,397.733624
+validation,24,low,calendar,90 90 90 90 67 67,52,423.285306
+validation,24,low,calendar,90 90 90 80 80 80,52,415.617488
+validation,24,low,calendar,90 90 90 67 67 67,52,439.861779
+validation,24,low,calendar,90 90 80 80 80 80,52,441.942608
+validation,24,low,calendar,90 90 67 67 67 67,52,468.307993
+validation,24,low,calendar,90 80 80 80 80 80,52,458.660607
+validation,24,low,calendar,90 67 67 67 67 67,52,463.802734
+validation,24,low,calendar,80 80 80 80 80 80,52,473.867939
+validation,24,low,calendar,80 80 80 80 80 67,52,479.576472
+validation,24,low,calendar,80 80 80 80 67 67,52,493.252554
+validation,24,low,calendar,80 80 80 67 67 67,52,487.333233
+validation,24,low,calendar,80 80 67 67 67 67,52,487.567157
+validation,24,low,calendar,80 67 67 67 67 67,52,469.478666
+validation,24,low,calendar,67 67 67 67 67 67,52,450.378606
+validation,24,low,threshold,1.86,52,363.336989
+validation,24,low,threshold,1.84,52,364.367788
+validation,24,low,threshold,1.82,52,371.335637
+validation,24,low,threshold,1.8,52,375.911508
+validation,24,low,threshold,1.78,52,382.291016
+validation,24,low,threshold,1.76,52,382.291016
+validation,24,low,threshold,1.74,52,389.168269
+validation,24,low,threshold,1.72,52,393.101412
+validation,24,low,threshold,1.7,52,393.101412
+validation,24,low,threshold,1.68,52,394.116737
+validation,24,low,threshold,1.66,52,397.320012
+validation,24,low,threshold,1.64,52,397.220102
+validation,24,low,threshold,1.62,52,403.560998
+validation,24,low,threshold,1.6,52,403.560998
+validation,24,low,threshold,1.58,52,406.144531
+validation,24,low,threshold,1.56,52,412.891226
+validation,24,low,threshold,1.54,52,413.636418
+validation,24,low,threshold,1.52,52,415.663762
+validation,24,low,threshold,1.5,52,425.471605
+validation,24,low,threshold,1.48,52,453.908053
+validation,24,low,threshold,1.46,52,454.414513
+validation,24,low,threshold,1.44,52,454.621695
+validation,24,low,threshold,1.42,52,461.758113
+validation,24,low,threshold,1.4,52,461.538311
+validation,24,low,threshold,1.38,52,462.647987
+validation,24,low,threshold,1.36,52,466.339093
+validation,24,low,threshold,1.34,52,466.339093
+validation,24,low,threshold,1.32,52,465.373197
+validation,24,low,threshold,1.3,52,464.254808
+validation,24,low,threshold,1.28,52,465.075571
+validation,24,low,threshold,1.26,52,461.977614
+validation,24,low,threshold,1.24,52,461.984976
+validation,24,low,threshold,1.22,52,461.11268
+validation,24,low,threshold,1.2,52,473.124099
+validation,24,low,threshold,1.18,52,507.590294
+validation,24,low,threshold,1.16,52,507.654898
+validation,24,low,threshold,1.14,52,507.654898
+validation,24,low,threshold,1.12,52,507.654898
+validation,24,low,threshold,1.1,52,506.417969
+validation,24,low,threshold,1.08,52,505.920222
+validation,24,low,threshold,1.06,52,500.148588
+validation,24,low,threshold,1.04,52,500.304988
+validation,24,low,threshold,1.02,52,499.840144
+validation,24,low,threshold,1.0,52,493.68104
+validation,24,low,threshold,0.98,52,450.378606
+validation,24,low,threshold,0.96,52,450.378606
+validation,24,low,threshold,0.94,52,450.378606
+validation,24,low,threshold,0.92,52,450.378606
+validation,24,low,threshold,0.9,52,450.378606
+validation,24,low,threshold,0.88,52,450.378606
+validation,24,low,threshold,0.86,52,450.378606
+validation,24,low,threshold,0.84,52,450.378606
+validation,24,low,threshold,0.82,52,450.378606
+validation,24,low,threshold,0.8,52,450.378606
+validation,24,low,threshold,0.78,52,450.378606
+validation,24,low,threshold,0.76,52,450.378606
+validation,24,low,threshold,0.74,52,450.378606
+validation,24,low,threshold,0.72,52,450.378606
+validation,24,low,threshold,0.7,52,450.378606
+validation,24,low,threshold,0.68,52,450.378606
+validation,24,low,threshold,0.66,52,450.378606
+validation,24,low,threshold,0.64,52,450.378606
+validation,24,low,threshold,0.62,52,450.378606
+validation,24,low,threshold,0.6,52,450.378606
+validation,24,high,calendar,100 100 100 100 100 100,41,430.97561
+validation,24,high,calendar,100 100 100 100 100 90,41,468.223133
+validation,24,high,calendar,100 100 100 100 100 80,41,494.303544
+validation,24,high,calendar,100 100 100 100 100 67,41,515.464939
+validation,24,high,calendar,100 100 100 100 90 90,41,510.209604
+validation,24,high,calendar,100 100 100 100 90 80,41,535.948933
+validation,24,high,calendar,100 100 100 100 90 67,41,556.638338
+validation,24,high,calendar,100 100 100 100 80 80,41,563.506098
+validation,24,high,calendar,100 100 100 100 80 67,41,583.82279
+validation,24,high,calendar,100 100 100 100 67 67,41,595.957317
+validation,24,high,calendar,100 100 100 90 90 90,41,552.848704
+validation,24,high,calendar,100 100 100 90 90 80,41,577.926829
+validation,24,high,calendar,100 100 100 90 90 67,41,597.908918
+validation,24,high,calendar,100 100 100 90 80 80,41,603.436547
+validation,24,high,calendar,100 100 100 90 67 67,41,632.755907
+validation,24,high,calendar,100 100 100 80 80 80,41,623.688072
+validation,24,high,calendar,100 100 100 80 80 67,41,642.560213
+validation,24,high,calendar,100 100 100 80 67 67,41,650.36814
+validation,24,high,calendar,100 100 100 67 67 67,41,644.382622
+validation,24,high,calendar,100 100 90 90 90 90,41,597.247523
+validation,24,high,calendar,100 100 90 90 90 80,41,621.527248
+validation,24,high,calendar,100 100 90 90 90 67,41,640.92378
+validation,24,high,calendar,100 100 90 90 80 80,41,644.92378
+validation,24,high,calendar,100 100 90 90 67 67,41,672.272675
+validation,24,high,calendar,100 100 90 80 80 80,41,662.630526
+validation,24,high,calendar,100 100 90 67 67 67,41,679.019245
+validation,24,high,calendar,100 100 80 80 80 80,41,680.181974
+validation,24,high,calendar,100 100 80 80 80 67,41,697.972752
+validation,24,high,calendar,100 100 80 80 67 67,41,702.799543
+validation,24,high,calendar,100 100 80 67 67 67,41,692.016578
+validation,24,high,calendar,100 100 67 67 67 67,41,676.78811
+validation,24,high,calendar,100 90 90 90 90 90,41,622.414253
+validation,24,high,calendar,100 90 90 90 90 80,41,645.712652
+validation,24,high,calendar,100 90 90 90 90 67,41,664.589748
+validation,24,high,calendar,100 90 90 90 80 80,41,667.476181
+validation,24,high,calendar,100 90 90 90 67 67,41,692.684261
+validation,24,high,calendar,100 90 90 80 80 80,41,682.734375
+validation,24,high,calendar,100 90 90 67 67 67,41,695.079649
+validation,24,high,calendar,100 90 80 80 80 80,41,697.349466
+validation,24,high,calendar,100 90 67 67 67 67,41,687.67721
+validation,24,high,calendar,100 80 80 80 80 80,41,694.389291
+validation,24,high,calendar,100 80 80 80 80 67,41,710.624619
+validation,24,high,calendar,100 80 80 80 67 67,41,714.518293
+validation,24,high,calendar,100 80 80 67 67 67,41,699.938643
+validation,24,high,calendar,100 80 67 67 67 67,41,678.737995
+validation,24,high,calendar,100 67 67 67 67 67,41,639.082317
+validation,24,high,calendar,90 90 90 90 90 90,41,646.291921
+validation,24,high,calendar,90 90 90 90 90 80,41,668.594703
+validation,24,high,calendar,90 90 90 90 90 67,41,687.047447
+validation,24,high,calendar,90 90 90 90 80 80,41,688.714748
+validation,24,high,calendar,90 90 90 90 67 67,41,712.355564
+validation,24,high,calendar,90 90 90 80 80 80,41,702.09032
+validation,24,high,calendar,90 90 90 67 67 67,41,710.938643
+validation,24,high,calendar,90 90 80 80 80 80,41,714.033918
+validation,24,high,calendar,90 90 67 67 67 67,41,697.780297
+validation,24,high,calendar,90 80 80 80 80 80,41,708.223133
+validation,24,high,calendar,90 67 67 67 67 67,41,644.040587
+validation,24,high,calendar,80 80 80 80 80 80,41,701.598704
+validation,24,high,calendar,80 80 80 80 80 67,41,716.246761
+validation,24,high,calendar,80 80 80 80 67 67,41,719.394055
+validation,24,high,calendar,80 80 80 67 67 67,41,701.685976
+validation,24,high,calendar,80 80 67 67 67 67,41,674.781059
+validation,24,high,calendar,80 67 67 67 67 67,41,629.445503
+validation,24,high,calendar,67 67 67 67 67 67,41,582.914634
+validation,24,high,threshold,1.86,41,597.95846
+validation,24,high,threshold,1.84,41,606.274009
+validation,24,high,threshold,1.82,41,611.162157
+validation,24,high,threshold,1.8,41,611.162157
+validation,24,high,threshold,1.78,41,614.747904
+validation,24,high,threshold,1.76,41,614.747904
+validation,24,high,threshold,1.74,41,616.481707
+validation,24,high,threshold,1.72,41,619.147485
+validation,24,high,threshold,1.7,41,619.147485
+validation,24,high,threshold,1.68,41,619.147485
+validation,24,high,threshold,1.66,41,626.29878
+validation,24,high,threshold,1.64,41,626.248285
+validation,24,high,threshold,1.62,41,628.859375
+validation,24,high,threshold,1.6,41,633.971989
+validation,24,high,threshold,1.58,41,634.518293
+validation,24,high,threshold,1.56,41,639.863377
+validation,24,high,threshold,1.54,41,639.863377
+validation,24,high,threshold,1.52,41,642.504002
+validation,24,high,threshold,1.5,41,642.504002
+validation,24,high,threshold,1.48,41,647.837081
+validation,24,high,threshold,1.46,41,650.906631
+validation,24,high,threshold,1.44,41,659.060213
+validation,24,high,threshold,1.42,41,667.995236
+validation,24,high,threshold,1.4,41,667.935976
+validation,24,high,threshold,1.38,41,666.205221
+validation,24,high,threshold,1.36,41,678.406441
+validation,24,high,threshold,1.34,41,679.00705
+validation,24,high,threshold,1.32,41,680.584223
+validation,24,high,threshold,1.3,41,691.798971
+validation,24,high,threshold,1.28,41,692.55545
+validation,24,high,threshold,1.26,41,692.55545
+validation,24,high,threshold,1.24,41,688.107279
+validation,24,high,threshold,1.22,41,697.696837
+validation,24,high,threshold,1.2,41,698.245427
+validation,24,high,threshold,1.18,41,724.702744
+validation,24,high,threshold,1.16,41,723.573171
+validation,24,high,threshold,1.14,41,730.249428
+validation,24,high,threshold,1.12,41,729.443026
+validation,24,high,threshold,1.1,41,732.414062
+validation,24,high,threshold,1.08,41,731.740854
+validation,24,high,threshold,1.06,41,734.085556
+validation,24,high,threshold,1.04,41,733.091273
+validation,24,high,threshold,1.02,41,730.873285
+validation,24,high,threshold,1.0,41,732.821265
+validation,24,high,threshold,0.98,41,732.973895
+validation,24,high,threshold,0.96,41,736.51391
+validation,24,high,threshold,0.94,41,728.061357
+validation,24,high,threshold,0.92,41,728.061357
+validation,24,high,threshold,0.9,41,723.918064
+validation,24,high,threshold,0.88,41,723.918064
+validation,24,high,threshold,0.86,41,714.453125
+validation,24,high,threshold,0.84,41,714.453125
+validation,24,high,threshold,0.82,41,704.400915
+validation,24,high,threshold,0.8,41,702.251143
+validation,24,high,threshold,0.78,41,582.914634
+validation,24,high,threshold,0.76,41,582.914634
+validation,24,high,threshold,0.74,41,582.914634
+validation,24,high,threshold,0.72,41,582.914634
+validation,24,high,threshold,0.7,41,582.914634
+validation,24,high,threshold,0.68,41,582.914634
+validation,24,high,threshold,0.66,41,582.914634
+validation,24,high,threshold,0.64,41,582.914634
+validation,24,high,threshold,0.62,41,582.914634
+validation,24,high,threshold,0.6,41,582.914634
