@@ -5,1508 +5,279 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Когда пекарне выгодна уценка по остатку?</title>
 <style>
-  :root {
-    --bg-outer: #0f172a;
-    --bg-slide: #ffffff;
-    --bg-soft: #f8fafc;
-    --bg-subtle: #f1f5f9;
-    --text-main: #0f172a;
-    --text-body: #334155;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-
-    /* Фиксированные семантические цвета */
-    --c-forecast: #1d4ed8;       /* При общем прогнозе / ДП */
-    --c-forecast-bg: #eff6ff;
-    --c-forecast-bd: #bfdbfe;
-
-    --c-daytype: #c2410c;        /* По типу дня */
-    --c-daytype-bg: #fff7ed;
-    --c-daytype-bd: #fed7aa;
-
-    --c-pos: #0f766e;            /* Положительный / добавка / оптимум */
-    --c-pos-bg: #f0fdfa;
-    --c-neg: #b91c1c;            /* Проигрыш / риск */
-    --c-neg-bg: #fef2f2;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg-outer);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--text-main);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  #stage {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 44px;
-  }
-
-  #deck {
-    position: relative;
-    width: 1280px;
-    height: 720px;
-    transform-origin: center center;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--bg-slide);
-  }
-
-  .slide {
-    position: absolute;
-    inset: 0;
-    width: 1280px;
-    height: 720px;
-    padding: 44px 60px 56px;
-    background: var(--bg-slide);
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .slide.active { display: flex; }
-
-  /* Шапка слайда */
-  .slide-head {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 16px;
-    margin-bottom: 22px;
-  }
-
-  .kicker-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  h1 {
-    font-size: 38px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-main);
-  }
-
-  h2 {
-    font-size: 30px;
-    line-height: 1.18;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    color: var(--text-main);
-  }
-
-  .subtitle {
-    font-size: 18px;
-    color: var(--text-body);
-    line-height: 1.4;
-  }
-
-  /* Основное тело слайда */
-  .slide-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 20px;
-    min-height: 0;
-  }
-
-  /* Нижний колонтитул */
-  .slide-foot {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  /* Сетки */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
-  .grid-2-wide { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-  /* Карточки */
-  .card {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
-  }
-
-  .card.forecast { background: var(--c-forecast-bg); border-color: var(--c-forecast-bd); }
-  .card.daytype  { background: var(--c-daytype-bg); border-color: var(--c-daytype-bd); }
-  .card.pos      { background: var(--c-pos-bg); border-color: #99f6e4; }
-  .card.neg      { background: var(--c-neg-bg); border-color: #fecaca; }
-
-  .card-label {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-
-  .card.forecast .card-label { color: var(--c-forecast); }
-  .card.daytype  .card-label { color: var(--c-daytype); }
-  .card.pos      .card-label { color: var(--c-pos); }
-  .card.neg      .card-label { color: var(--c-neg); }
-
-  .big-num {
-    font-size: 46px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .mid-num {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Бейджи и акценты */
-  .tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-  .tag-forecast { background: var(--c-forecast-bg); color: var(--c-forecast); border: 1px solid var(--c-forecast-bd); }
-  .tag-daytype  { background: var(--c-daytype-bg); color: var(--c-daytype); border: 1px solid var(--c-daytype-bd); }
-  .tag-neutral  { background: var(--bg-subtle); color: var(--text-body); border: 1px solid var(--border-strong); }
-
-  .c-forecast { color: var(--c-forecast); }
-  .c-daytype  { color: var(--c-daytype); }
-  .c-pos      { color: var(--c-pos); }
-  .c-neg      { color: var(--c-neg); }
-
-  /* Таблицы */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    font-size: 16px;
-  }
-
-  th {
-    text-align: left;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    padding: 10px 14px;
-    border-bottom: 2px solid var(--border-strong);
-    background: var(--bg-soft);
-  }
-
-  td {
-    padding: 11px 14px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-body);
-    vertical-align: middle;
-  }
-
-  tr:last-child td { border-bottom: none; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .center { text-align: center; }
-
-  .row-highlight {
-    background: var(--c-forecast-bg);
-    font-weight: 700;
-  }
-  .row-highlight td { color: var(--text-main); }
-
-  .best-cell {
-    font-weight: 800;
-    color: var(--c-forecast);
-    background: var(--c-forecast-bg);
-    border-radius: 4px;
-  }
-
-  .best-cell-pos {
-    font-weight: 800;
-    color: var(--c-pos);
-  }
-
-  .diff-cell {
-    background: #fef3c7;
-    color: #92400e;
-    font-weight: 800;
-    border: 2px solid #f59e0b;
-  }
-
-  /* Формулы и callout-полосы */
-  .callout {
-    border-left: 4px solid var(--c-forecast);
-    background: var(--bg-soft);
-    padding: 14px 20px;
-    border-radius: 0 8px 8px 0;
-    font-size: 17px;
-    line-height: 1.45;
-    color: var(--text-main);
-  }
-  .callout.daytype { border-left-color: var(--c-daytype); background: var(--c-daytype-bg); }
-  .callout.neutral { border-left-color: var(--text-muted); }
-
-  .formula-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 18px 26px;
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
-    letter-spacing: -0.01em;
-    color: var(--text-main);
-  }
-
-  .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.9em;
-    background: var(--bg-subtle);
-    padding: 2px 6px;
-    border-radius: 4px;
-    color: var(--text-main);
-  }
-
-  /* Особый стиль титульного слайда */
-  .slide-title {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 65%, #eff6ff 100%);
-  }
-
-  .title-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--c-forecast);
-    background: var(--c-forecast-bg);
-    border: 1px solid var(--c-forecast-bd);
-    padding: 6px 14px;
-    border-radius: 999px;
-    width: fit-content;
-  }
-
-  /* Панель управления внизу */
-  #controls {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 44px;
-    background: rgba(15, 23, 42, 0.96);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    color: #cbd5e1;
-    font-size: 13px;
-    z-index: 50;
-  }
-
-  #progress-bar {
-    position: fixed;
-    left: 0;
-    bottom: 44px;
-    height: 3px;
-    background: #3b82f6;
-    transition: width 0.2s ease;
-    z-index: 51;
-  }
-
-  .ctrl-group { display: flex; align-items: center; gap: 10px; }
-
-  .ctrl-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #f8fafc;
-    padding: 5px 12px;
-    border-radius: 5px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); }
-  .ctrl-btn.active { background: #1d4ed8; border-color: #3b82f6; }
-
-  /* Панель заметок спикера */
-  #notes-drawer {
-    position: fixed;
-    right: 16px;
-    bottom: 56px;
-    width: 440px;
-    max-height: 55vh;
-    overflow-y: auto;
-    background: rgba(15, 23, 42, 0.96);
-    color: #e2e8f0;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    border-radius: 10px;
-    padding: 18px 20px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-    display: none;
-    z-index: 60;
-    font-size: 14px;
-    line-height: 1.55;
-  }
-  #notes-drawer.open { display: block; }
-  #notes-drawer h4 {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #93c5fd;
-    margin-bottom: 8px;
-  }
-  #notes-drawer .timing {
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-  }
-
-  /* Печать в PDF */
-  @media print {
-    @page { size: 1280px 720px; margin: 0; }
-    html, body { background: #fff; overflow: visible; height: auto; }
-    #controls, #progress-bar, #notes-drawer { display: none !important; }
-    #stage { position: static; display: block; padding: 0; }
-    #deck {
-      width: 1280px;
-      height: auto;
-      transform: none !important;
-      box-shadow: none;
-      border-radius: 0;
-    }
-    .slide {
-      position: relative;
-      display: flex !important;
-      page-break-after: always;
-      break-after: page;
-    }
-  }
-</style>
-</head>
-<body>
-
-<div id="stage">
-  <div id="deck">
-
-    <!-- ==================== СЛАЙД 1 ==================== -->
-    <section class="slide slide-title active" data-time="0:00–0:25 · 25 сек"
-      data-notes="«До закрытия полтора часа. Пекарня может заранее объявить расписание скидок или пересматривать цену каждые 15 минут по фактическому остатку. При одинаковом прогнозе возможность подождать и адаптироваться даёт +23,34 условной единицы прибыли за вечер (+2,9%). Относительно настроенного по истории расписания эффект вдвое выше (+46,26). Но если без объявления часть покупателей не придёт на скидку, это преимущество можно потерять. Мы оценили, где проходит эта граница».">
-      <div style="display:flex; flex-direction:column; gap:18px; margin-top:10px;">
-        <div class="title-badge">Динамическое ценообразование скоропортящихся товаров · DRC²</div>
-        <h1 style="font-size:44px; max-width:960px;">Когда пекарне выгодна уценка по остатку?</h1>
-        <p class="subtitle" style="font-size:21px; max-width:920px;">
-          <strong>17:30, на полке 17 багетов.</strong> Объявить расписание скидок заранее или пересматривать цену каждые 15 минут по фактическим продажам?
-        </p>
-      </div>
-
-      <div class="slide-body" style="justify-content:center;">
-        <div class="grid-2-wide" style="align-items:stretch;">
-          <div class="card" style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
-            <div class="card-label">Сравнение при одинаковом прогнозе спроса</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Выбор пекарни</th>
-                  <th class="num">Средняя прибыль, усл. ед./вечер</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Объявить расписание в 17:30</td>
-                  <td class="num" style="font-size:20px; font-weight:700;">808,04</td>
-                </tr>
-                <tr class="row-highlight">
-                  <td>Менять цену по остатку (ДП)</td>
-                  <td class="num c-forecast" style="font-size:22px; font-weight:800;">831,38</td>
-                </tr>
-              </tbody>
-            </table>
-            <div style="font-size:14px; color:var(--text-muted);">
-              Полный эффект относительно расписания по типу дня: <strong class="c-daytype">+46,26 (+5,9%)</strong>
-            </div>
-          </div>
-
-          <div class="card forecast" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
-            <div class="card-label">Чистая ценность обратной связи</div>
-            <div class="big-num c-forecast">+23,34</div>
-            <div style="font-size:17px; font-weight:700; color:var(--text-main);">+2,9% прибыли за вечер</div>
-            <p style="font-size:15px; color:var(--text-body); line-height:1.45; margin-top:4px;">
-              При условии, что отсутствие объявления не снижает отклик на скидку.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Симуляция по 122 тестовым вечерам (май–сентябрь 2022), партия 17 багетов, базовый отклик β = 0,8</span>
-        <span>1 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 2 ==================== -->
-    <section class="slide" data-time="0:25–1:00 · 35 сек"
-      data-notes="«Это задача DRC² с двумя сопряжёнными ресурсами. Каждая продажа расходует один багет, а каждое снижение цены необратимо расходует одну из двух возможностей сменить ценник — даже если никто ничего не купил. Если в 18:00 снизить цену со 100 до 90, клиенты, готовые заплатить 100, тоже купят за 90, и вернуть полную цену нельзя. Если цену удержать, растёт риск списаний. Решение связывает текущую выручку с оставшимися возможностями до 19:00».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Постановка задачи · DRC²</span><span>Два ограниченных ресурса</span></div>
-        <h2>Снижение цены необратимо меняет все оставшиеся решения</h2>
-      </div>
-
-      <div class="slide-body">
-        <!-- Временная шкала SVG -->
-        <div class="card" style="padding:18px 24px;">
-          <svg viewBox="0 0 1100 132" width="100%" height="122" style="display:block;">
-            <!-- Линия времени -->
-            <line x1="65" y1="68" x2="1035" y2="68" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-            <line x1="65" y1="68" x2="390" y2="68" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- Старт бейдж -->
-            <rect x="20" y="6" width="215" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
-            <text x="127" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Старт: 17 багетов · 2 уценки</text>
-
-            <!-- Узлы -->
-            <!-- 17:30 -->
-            <circle cx="65" cy="68" r="9" fill="#1d4ed8"/>
-            <text x="65" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">17:30</text>
-            <text x="65" y="120" text-anchor="middle" font-size="12" fill="#64748b">шаг 1</text>
-
-            <!-- 17:45 -->
-            <circle cx="227" cy="68" r="9" fill="#1d4ed8"/>
-            <text x="227" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">17:45</text>
-            <text x="227" y="120" text-anchor="middle" font-size="12" fill="#64748b">шаг 2</text>
-
-            <!-- 18:00 (развилка) -->
-            <circle cx="390" cy="68" r="14" fill="#c2410c" stroke="#fed7aa" stroke-width="5"/>
-            <rect x="308" y="6" width="164" height="30" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
-            <text x="390" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">Развилка (p = 100)</text>
-            <text x="390" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#c2410c">18:00</text>
-            <text x="390" y="120" text-anchor="middle" font-size="12" fill="#c2410c">шаг 3</text>
-
-            <!-- 18:15 -->
-            <circle cx="552" cy="68" r="8" fill="#64748b"/>
-            <text x="552" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">18:15</text>
-            <text x="552" y="120" text-anchor="middle" font-size="12" fill="#64748b">шаг 4</text>
-
-            <!-- 18:30 -->
-            <circle cx="715" cy="68" r="8" fill="#64748b"/>
-            <text x="715" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">18:30</text>
-            <text x="715" y="120" text-anchor="middle" font-size="12" fill="#64748b">шаг 5</text>
-
-            <!-- 18:45 -->
-            <circle cx="877" cy="68" r="8" fill="#64748b"/>
-            <text x="877" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">18:45</text>
-            <text x="877" y="120" text-anchor="middle" font-size="12" fill="#64748b">шаг 6</text>
-
-            <!-- 19:00 -->
-            <rect x="1026" y="54" width="18" height="28" rx="3" fill="#0f172a"/>
-            <text x="1035" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">19:00</text>
-            <text x="1035" y="120" text-anchor="middle" font-size="12" fill="#64748b">списание (−5/шт)</text>
-          </svg>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-label">Развилка в 18:00 (обе уценки ещё доступны)</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Решение в 18:00</th>
-                  <th>Доступные цены далее</th>
-                  <th class="num">Осталось уценок</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Сохранить 100</strong></td>
-                  <td>100, 90, 80, 67</td>
-                  <td class="num"><strong>2</strong></td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><strong>Снизить до 90</strong></td>
-                  <td>90, 80, 67</td>
-                  <td class="num c-daytype"><strong>1</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-            <div>
-              <div class="card-label">Сопряжённые ресурсы (DRC²)</div>
-              <p style="font-size:16px; color:var(--text-body); line-height:1.5;">
-                <strong>1. Товарный запас <span class="mono">I<sub>t</sub></span></strong> — расходуется продажами, без пополнений.<br/>
-                <strong>2. Бюджет уценок (<span class="mono">k ≤ 2</span>)</strong> — расходуется самим фактом снижения, повышение цены запрещено.
-              </p>
-            </div>
-            <div class="callout" style="padding:10px 14px; font-size:15px;">
-              <strong>Цель:</strong> максимизировать ожидаемую прибыль до закрытия при дискретной сетке цен {100, 90, 80, 67}.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Информационная структура: цена назначается до реализации спроса в 15-минутном интервале</span>
-        <span>2 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 3 ==================== -->
-    <section class="slide" data-time="1:00–1:30 · 30 сек"
-      data-notes="«Зависимость оптимальной цены от времени и остатка известна давно. Но сильный заранее рассчитанный календарь уже способен захватывать большую часть выручки, а способ объявления скидки меняет поведение покупателей и баланс списаний. Поэтому мы закрываем три пробела: отделяем эффект обратной связи от качества прогноза, проверяем направление изменения списаний и находим порог потерь дополнительного спроса, при котором адаптация теряет смысл».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Литература и научный пробел</span><span>Мотивация исследования</span></div>
-        <h2>Хорошее расписание уже учитывает ожидаемый спрос</h2>
-      </div>
-
-      <div class="slide-body">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:48%;">Что известно в литературе</th>
-              <th style="width:52%;">Что остаётся открытым и проверяется в работе</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <strong>Оптимальная цена зависит от остатка и времени</strong><br/>
-                <span style="font-size:14px; color:var(--text-muted);">Gallego &amp; van Ryzin (1994); Balseiro et al. (2024)</span>
-              </td>
-              <td>Сколько реально приносит пересмотр цены при дискретной сетке, лимите уценок и сдвиге спроса</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Статический календарь — сильный конкурент</strong><br/>
-                <span style="font-size:14px; color:var(--text-muted);">Ma и соавт. (2021)</span>
-              </td>
-              <td>Какая доля выигрыша ДП остаётся при <strong>одинаковом прогнозе</strong> спроса</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Объявление скидки меняет поведение, а уценка — отходы</strong><br/>
-                <span style="font-size:14px; color:var(--text-muted);">Mersereau &amp; Zhang (2012); Sanders (2024); Chehrazi et al. (2025)</span>
-              </td>
-              <td>При какой потере привлечённого спроса без объявления адаптация проигрывает, и всегда ли падают списания</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout" style="font-size:19px; font-weight:600; padding:18px 24px;">
-          Исследовательский вопрос: <span style="font-weight:400;">на сколько растёт прибыль от пересмотра цены по остатку при общем прогнозе и какую долю дополнительных покупок можно потерять без объявления, прежде чем выгоднее станет расписание?</span>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Вклад: декомпозиция прогноза и адаптации · финансовые каналы списаний · порог потерь спроса · стресс-тесты</span>
-        <span>3 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 4 ==================== -->
-    <section class="slide" data-time="1:30–2:05 · 35 сек"
-      data-notes="«Из 600 дат журнала мы оставили 484 вечера, когда с 16:00 до 17:30 работала касса; нулевые вечера по багетам сохранены. На примере 3 января: до 17:30 продано 10 багетов, что определяет слабый тип дня (≤ 12 по медиане обучения). Всё правее границы алгоритм заранее не видит. Разбиение строго хронологическое — между валидацией и тестом средние продажи выросли с 13,04 до 23,03 багета, что проверяет устойчивость правил к смене сезона».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Данные · French bakery daily sales</span><span>234 005 строк · 484 вечера традиционного багета</span></div>
-        <h2>Из чеков восстановили 484 вечера с хронологическим разбиением</h2>
-      </div>
-
-      <div class="slide-body">
-        <!-- Пример одного вечера -->
-        <div class="card" style="padding:18px 24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span class="card-label" style="margin:0;">Пример восстановления: 3 января 2022 года (багеты по кассе, шт.)</span>
-            <span class="tag tag-neutral">Медиана до старта = 12 → тип дня «слабый»</span>
-          </div>
-          <table style="text-align:center;">
-            <thead>
-              <tr>
-                <th class="center" style="background:#eff6ff; color:#1d4ed8; border-right:3px dashed #1d4ed8;">До старта (16:00–17:30)</th>
-                <th class="center">17:30</th>
-                <th class="center">17:45</th>
-                <th class="center">18:00</th>
-                <th class="center">18:15</th>
-                <th class="center">18:30</th>
-                <th class="center">18:45</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="center" style="background:#eff6ff; font-size:20px; font-weight:800; color:#1d4ed8; border-right:3px dashed #1d4ed8;">10 шт.</td>
-                <td class="center" style="font-size:20px; font-weight:700;">1</td>
-                <td class="center" style="font-size:20px; font-weight:700;">3</td>
-                <td class="center" style="font-size:20px; color:#94a3b8;">0</td>
-                <td class="center" style="font-size:20px; font-weight:700;">2</td>
-                <td class="center" style="font-size:20px; font-weight:700;">2</td>
-                <td class="center" style="font-size:20px; color:#94a3b8;">0</td>
-              </tr>
-            </tbody>
-          </table>
-          <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-top:8px;">
-            <span class="c-forecast">◀ Известно к первому решению (17:30)</span>
-            <span>Раскрывается среде пошагово (недоступно заранее) ▶</span>
-          </div>
-        </div>
-
-        <!-- Три отрезка хронологии -->
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-label">1. Обучение (Train)</div>
-            <div style="font-size:20px; font-weight:800;">2021 год · 269 вечеров</div>
-            <p style="font-size:15px; color:var(--text-body); margin-top:6px;">
-              Оцениваем распределения спроса и партии <strong>Q ∈ {11, 17, 24}</strong> (квартили).<br/>
-              Средние продажи: <strong>18,14 ± 10,64</strong>
-            </p>
-          </div>
-          <div class="card daytype">
-            <div class="card-label">2. Настройка (Validation)</div>
-            <div style="font-size:20px; font-weight:800;">Янв–апр 2022 · 93 вечера</div>
-            <p style="font-size:15px; color:var(--text-body); margin-top:6px;">
-              Отбираем расписания и пороговое правило на сетке.<br/>
-              Средние продажи: <strong>13,04 ± 7,17</strong>
-            </p>
-          </div>
-          <div class="card forecast">
-            <div class="card-label">3. Проверка (Test)</div>
-            <div style="font-size:20px; font-weight:800;">Май–сен 2022 · 122 вечера</div>
-            <p style="font-size:15px; color:var(--text-body); margin-top:6px;">
-              Итоговая вневыборочная оценка без перенастройки.<br/>
-              Средние продажи: <strong>23,03 ± 11,99</strong>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Ограничение данных: в чеках нет фактического остатка (цензурирование дефицитом) и продаж при альтернативных ценах</span>
-        <span>4 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 5 ==================== -->
-    <section class="slide" data-time="2:05–2:40 · 35 сек"
-      data-notes="«На примере того же вечера: продано 10 багетов за 880 условных единиц. Выпечка партии из 17 штук уже стоила 680, утилизация 7 оставшихся добавила 35 затрат — итог 165. Непроданный багет обходится в 45, но при фиксированной партии на выбор влияет маржа и 5 за списание. Помимо прибыли отслеживаем списания, долю ранней распродажи к 18:45 и нулевые нарушения четырёх ограничений».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Метрики и экономика одного вечера</span><span>Целевая функция и ограничения</span></div>
-        <h2>Как из 880 единиц выручки получаем 165 единиц прибыли</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="formula-box">
-          Прибыль Π &nbsp;=&nbsp; <span class="c-forecast">Выручка</span> &nbsp;−&nbsp; 40 × Q &nbsp;−&nbsp; <span class="c-neg">5 × Остаток I<sub>7</sub></span>
-        </div>
-
-        <div class="card" style="padding:20px 24px;">
-          <div class="card-label">Разбор одного вечера (симуляция 3 января, партия Q = 17, условные единицы)</div>
-          <table>
-            <thead>
-              <tr>
-                <th>Реализованные продажи</th>
-                <th class="num">Изготовление партии</th>
-                <th class="num">Утилизация остатка</th>
-                <th class="num">Чистая прибыль</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="font-size:19px;">4 × 100 + 6 × 80 = <strong>880</strong></td>
-                <td class="num" style="font-size:19px;">17 × 40 = <strong>680</strong></td>
-                <td class="num c-neg" style="font-size:19px;">7 × 5 = <strong>35</strong></td>
-                <td class="num c-forecast" style="font-size:22px; font-weight:800;">880 − 680 − 35 = 165</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-label">Диагностика и разложение эффекта</div>
-            <p style="font-size:16px; color:var(--text-body); line-height:1.5;">
-              Отслеживаем <strong>списания</strong> (шт. и % партии), <strong>раннюю распродажу</strong> к 18:45 и точное тождество:<br/>
-              <span class="mono">ΔΠ = −100·ΔI<sub>7</sub> − ΔL − 5·ΔI<sub>7</sub></span> (объём · скидки · утилизация).
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-label">Контроль допустимости (4 ограничения)</div>
-            <p style="font-size:16px; color:var(--text-body); line-height:1.5;">
-              На каждой траектории независимо проверяем: продажи ≤ запаса, уценок ≤ 2, запрет повышения цены, цена строго из сетки {100, 90, 80, 67}.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Сравнение правил: парные разности на 122 датах, усреднённые по 128 повторам; 95%-е ДИ — блочный бутстрэп по 22 неделям</span>
-        <span>5 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 6 ==================== -->
-    <section class="slide" data-time="2:40–3:20 · 40 сек"
-      data-notes="«Почему на прошлом слайде было 10 продаж при 8 багетах в кассе? Симулятор сохраняет реальный кассовый поток X_t и при скидке добавляет случайный поток по распределению Пуассона, среднее которого растёт линейно с глубиной скидки. В базовом сценарии максимальная скидка 33% даёт +80% к обучающему среднему для этого времени и типа дня. Здесь в 18:30 и 18:45 добавилось по одному багету, а в 18:00 скидка 10% дополнительных покупок не принесла».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Методология · Устройство симулятора</span><span>Реальные чеки + сценарный отклик на скидку</span></div>
-        <h2>Восемь багетов прошли по кассе, ещё два добавил симулятор</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="grid-2-wide" style="align-items:stretch;">
-          <!-- SVG Составная столбчатая диаграмма -->
-          <div class="card" style="padding:18px 22px; display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="card-label" style="margin:0;">3 января, первый повтор симулятора (Q = 17)</span>
-              <div style="display:flex; gap:14px; font-size:13px; font-weight:600;">
-                <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:12px;height:12px;background:#64748b;border-radius:2px;display:inline-block;"></span>Касса X<sub>t</sub> (8 шт.)</span>
-                <span style="display:inline-flex; align-items:center; gap:6px; color:#0f766e;"><span style="width:12px;height:12px;background:#0f766e;border-radius:2px;display:inline-block;"></span>Добавка (2 шт.)</span>
-              </div>
-            </div>
-
-            <svg viewBox="0 0 640 285" width="100%" height="265" style="display:block;">
-              <!-- Горизонтальная сетка (0..3, шаг 64px, база y=215) -->
-              <line x1="48" y1="215" x2="615" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
-              <line x1="48" y1="155" x2="615" y2="155" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-              <line x1="48" y1="95"  x2="615" y2="95"  stroke="#e2e8f0" stroke-dasharray="4 4"/>
-              <line x1="48" y1="35"  x2="615" y2="35"  stroke="#e2e8f0" stroke-dasharray="4 4"/>
-
-              <text x="36" y="219" text-anchor="end" font-size="13" fill="#64748b">0</text>
-              <text x="36" y="159" text-anchor="end" font-size="13" fill="#64748b">1</text>
-              <text x="36" y="99"  text-anchor="end" font-size="13" fill="#64748b">2</text>
-              <text x="36" y="39"  text-anchor="end" font-size="13" fill="#64748b">3</text>
-
-              <!-- 17:30: касса 1, добавка 0, цена 100 -->
-              <rect x="74" y="155" width="54" height="60" rx="4" fill="#64748b"/>
-              <text x="101" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">1</text>
-              <text x="101" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">17:30</text>
-              <text x="101" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">p = 100</text>
-
-              <!-- 17:45: касса 3, добавка 0, цена 100 -->
-              <rect x="166" y="35" width="54" height="180" rx="4" fill="#64748b"/>
-              <text x="193" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">3</text>
-              <text x="193" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">17:45</text>
-              <text x="193" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">p = 100</text>
-
-              <!-- 18:00: касса 0, добавка 0, цена 90 -->
-              <text x="285" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">0</text>
-              <text x="285" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">18:00</text>
-              <rect x="255" y="249" width="60" height="22" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
-              <text x="285" y="264" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">p = 90</text>
-
-              <!-- 18:15: касса 2, добавка 0, цена 80 -->
-              <rect x="350" y="95" width="54" height="120" rx="4" fill="#64748b"/>
-              <text x="377" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">2</text>
-              <text x="377" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">18:15</text>
-              <rect x="347" y="249" width="60" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
-              <text x="377" y="264" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">p = 80</text>
-
-              <!-- 18:30: касса 2, добавка 1, цена 80 -->
-              <rect x="442" y="95" width="54" height="120" rx="2" fill="#64748b"/>
-              <rect x="442" y="35" width="54" height="58" rx="4" fill="#0f766e"/>
-              <text x="469" y="69" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">+1</text>
-              <text x="469" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">3</text>
-              <text x="469" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">18:30</text>
-              <rect x="439" y="249" width="60" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
-              <text x="469" y="264" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">p = 80</text>
-
-              <!-- 18:45: касса 0, добавка 1, цена 80 -->
-              <rect x="534" y="155" width="54" height="60" rx="4" fill="#0f766e"/>
-              <text x="561" y="190" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">+1</text>
-              <text x="561" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">1</text>
-              <text x="561" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">18:45</text>
-              <rect x="531" y="249" width="60" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
-              <text x="561" y="264" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">p = 80</text>
-            </svg>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:16px; justify-content:space-between;">
-            <div class="card">
-              <div class="card-label">Модель спроса</div>
-              <div style="font-size:17px; font-weight:700; margin-bottom:8px;">
-                D<sub>t</sub>(p) = X<sub>t</sub> + N<sub>t</sub>(λ<sub>g,t</sub>(p))
-              </div>
-              <p style="font-size:15px; color:var(--text-body); line-height:1.5;">
-                λ<sub>g,t</sub>(p) = <strong>β · ρ · μ<sub>g,t</sub> · (100 − p) / 33</strong><br/>
-                • <span class="mono">β = 0,8</span> — допущение базового сценария (+80% при скидке 33%)<br/>
-                • <span class="mono">ρ ∈ [0, 1]</span> — доля сохранённой добавки без объявления
-              </p>
-            </div>
-
-            <div class="card pos">
-              <div class="card-label">Пример калибровки</div>
-              <p style="font-size:15px; color:var(--text-main); line-height:1.5;">
-                При среднем μ<sub>g,t</sub> = 3 багета и скидке 33% (цена 67) ожидаем ещё <strong>0,8 × 3 = 2,4 багета</strong>.
-              </p>
-              <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
-                Общий случайный процесс (CRN) для всех правил снижает шум парного сравнения.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Фактические продажи цензурируются запасом: y<sub>t</sub> = min(I<sub>t</sub>, D<sub>t</sub>(p<sub>t</sub>)); доступ к будущему закрыт тестами</span>
-        <span>6 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 7 ==================== -->
-    <section class="slide" data-time="3:20–4:10 · 50 сек"
-      data-notes="«Динамическое программирование идёт обратным ходом от 19:00, где каждый непроданный багет стоит −5. На каждом шаге для каждой допустимой цены считается сумма ожидаемой выручки за 15 минут и продолженной ценности оставшегося запаса. В 18:00 при 13 багетах оптимально снизить цену до 90 (927,19 против 921,45). За следующие 15 минут продаж нет — остаток всё ещё 13, но времени меньше и 100 уже запрещена. Теперь 80 обходит 90 (709,82 против 703,98), и алгоритм использует вторую уценку».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Методология · Динамическое программирование</span><span>Обратная индукция по состоянию (t, I, p, k)</span></div>
-        <h2>За 15 минут запас не изменился, а лучшая цена упала с 90 до 80</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="callout" style="font-size:17px;">
-          ДП максимизирует <strong>ожидаемую выручку за текущий интервал + ценность оставшегося запаса до закрытия</strong>. Граничное условие в 19:00: каждый остаток стоит <strong>−5 усл. ед.</strong>
-        </div>
-
-        <div class="card" style="padding:20px 26px;">
-          <div class="card-label">Оценки действий на вечере 3 января (сравниваем строго внутри столбца)</div>
-          <table style="font-size:18px;">
-            <thead>
-              <tr>
-                <th style="width:22%;">Цена на 15 мин</th>
-                <th class="num" style="width:39%;">В 18:00 · остаток 13 шт. · 2 уценки</th>
-                <th class="num" style="width:39%;">В 18:15 · остаток 13 шт. · 1 уценка</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>100</strong></td>
-                <td class="num">921,45</td>
-                <td class="num" style="color:#94a3b8; font-style:italic;">Повышение запрещено</td>
-              </tr>
-              <tr>
-                <td><strong>90</strong></td>
-                <td class="num best-cell">927,19 &nbsp;★ выбор (+5,74)</td>
-                <td class="num">703,98</td>
-              </tr>
-              <tr>
-                <td><strong>80</strong></td>
-                <td class="num">908,75</td>
-                <td class="num best-cell">709,82 &nbsp;★ выбор (+5,84)</td>
-              </tr>
-              <tr>
-                <td><strong>67</strong></td>
-                <td class="num">824,66</td>
-                <td class="num">690,64</td>
-              </tr>
-            </tbody>
-          </table>
-          <div style="font-size:13px; color:var(--text-muted); margin-top:12px;">
-            Значения — ожидаемая выручка с момента решения до 19:00 за вычетом будущих списаний (усл. ед.). Разница между столбцами отражает сокращение оставшегося горизонта.
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Модель ДП считает интервалы условно независимыми внутри типа дня; на тесте воспроизводятся целостные кассовые дни</span>
-        <span>7 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 8 ==================== -->
-    <section class="slide" data-time="4:10–4:50 · 40 сек"
-      data-notes="«Мы сравниваем семь полностью реализуемых неупреждающих политик — от наивных ориентиров до полного перебора всех 64 допустимых расписаний и 64 значений порога на валидации. Вся настройка завершается до обращения к тесту. Каждую из 122 дат проигрываем 128 раз с общими случайными числами; в основной серии из 327 936 траекторий зафиксировано ровно ноль нарушений. Команды python run.py и python experiment.py сверяют контрольные суммы и полностью воспроизводят расчёт».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Протокол экспериментов</span><span>Честное сравнение и воспроизводимость</span></div>
-        <h2>Семь правил проходят одни и те же 122 тестовых вечера</h2>
-      </div>
-
-      <div class="slide-body">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:30%;">Когда принимается решение</th>
-              <th style="width:42%;">Конкурирующие правила</th>
-              <th style="width:28%;">Как получены настройки</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Фиксированы заранее</strong></td>
-              <td>Полная цена (100) · Одна уценка (67 с 18:30)</td>
-              <td>Заданы экзогенно</td>
-            </tr>
-            <tr>
-              <td><strong>Весь вечер задаётся в 17:30</strong></td>
-              <td>
-                Общее расписание · <span class="c-daytype" style="font-weight:700;">Расписание по типу дня</span><br/>
-                <span class="c-forecast" style="font-weight:700;">Расписание при общем прогнозе</span>
-              </td>
-              <td>Полный перебор всех <strong>64</strong> траекторий (валидация / модель ДП)</td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>Пересмотр каждые 15 минут</strong></td>
-              <td>Порог по остатку · <strong class="c-forecast">Динамическое программирование</strong></td>
-              <td>64 порога на валидации / обратная индукция на обучении</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-label">Масштаб основной серии</div>
-            <div class="mid-num">327 936</div>
-            <p style="font-size:14px; color:var(--text-body); margin-top:4px;">
-              122 даты × 128 повторов × 3 партии × 7 правил<br/>(всего 39 условий среды и запаса)
-            </p>
-          </div>
-          <div class="card pos">
-            <div class="card-label">Проверка ограничений</div>
-            <div class="mid-num c-pos">0% / 0</div>
-            <p style="font-size:14px; color:var(--text-body); margin-top:4px;">
-              Ни одного нарушения по всем 4 ограничениям на train, validation и test
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-label">Статистический вывод</div>
-            <div class="mid-num">22 недели</div>
-            <p style="font-size:14px; color:var(--text-body); margin-top:4px;">
-              Кластерный бутстрэп (2 000 перевыборок); воспроизводится через <span class="mono">run.py</span> и <span class="mono">experiment.py</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Оракул с доступом к будущим продажам не включён; контрольные суммы кода и настроек верифицируются автоматически</span>
-        <span>8 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 9 ==================== -->
-    <section class="slide" data-time="4:50–5:25 · 35 сек"
-      data-notes="«Ключевая методическая ловушка — приписать всю разницу с эмпирическим расписанием именно адаптации. Посмотрите на реальные цены для слабого дня при партии 17: расписание по типу дня уже в 17:30 даёт скидку 90, потому что выбиралось на низкосезонной валидации. Расписание при общем прогнозе использует ту же модель спроса, что и ДП, но фиксирует цены заранее. На примере 3 января они совпадают до 18:00, а в 18:15 ДП реагирует на нулевые продажи и снижает цену раньше. Именно эту разницу мы выделяем в абляции».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Абляция и изоляция эффекта</span><span>Разделяем качество прогноза и обратную связь</span></div>
-        <h2>Как измерить чистую ценность пересмотра цены при одном прогнозе</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="callout daytype" style="font-size:16px;">
-            <strong class="c-daytype">Основное сравнение (по протоколу):</strong><br/>
-            что даёт замена настроенного на валидации расписания по типу дня?
-          </div>
-          <div class="callout" style="font-size:16px;">
-            <strong class="c-forecast">Абляция (при общем прогнозе):</strong><br/>
-            что даёт внутривечерний пересмотр цены при той же модели спроса?
-          </div>
-        </div>
-
-        <div class="card" style="padding:20px 24px;">
-          <div class="card-label">Выбранные траектории цен для Q = 17, слабый тип дня (≤ 12 багетов до старта)</div>
-          <table style="font-size:17px;">
-            <thead>
-              <tr>
-                <th style="width:34%;">Политика</th>
-                <th class="center">17:30</th>
-                <th class="center">17:45</th>
-                <th class="center">18:00</th>
-                <th class="center">18:15</th>
-                <th class="center">18:30</th>
-                <th class="center">18:45</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong class="c-daytype">Расписание по типу дня</strong> (валидация)</td>
-                <td class="center c-daytype" style="font-weight:700;">90</td>
-                <td class="center">90</td>
-                <td class="center">90</td>
-                <td class="center">90</td>
-                <td class="center">67</td>
-                <td class="center">67</td>
-              </tr>
-              <tr>
-                <td><strong class="c-forecast">Расписание при общем прогнозе</strong></td>
-                <td class="center">100</td>
-                <td class="center">100</td>
-                <td class="center">90</td>
-                <td class="center diff-cell">90</td>
-                <td class="center">80</td>
-                <td class="center">80</td>
-              </tr>
-              <tr class="row-highlight">
-                <td><strong>ДП</strong> (реализация 3 января)</td>
-                <td class="center">100</td>
-                <td class="center">100</td>
-                <td class="center">90</td>
-                <td class="center diff-cell">80</td>
-                <td class="center">80</td>
-                <td class="center">80</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style="font-size:14px; color:var(--text-muted); margin-top:12px;">
-            В 18:15 ДП видит отсутствие продаж за 18:00–18:15 и снижает цену на шаг раньше статического прогноза. Третья строка — пример одной траектории, а не фиксированный календарь.
-          </p>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Обе политики абляции используют идентичные распределения спроса, целевую функцию, сетку цен и лимит уценок</span>
-        <span>9 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 10 ==================== -->
-    <section class="slide" data-time="5:25–6:10 · 45 сек"
-      data-notes="«На 122 тестовых вечерах ДП лидирует по прибыли (831,38), опережая расписание при общем прогнозе (808,04) и расписание по типу дня (785,12). Но по операционным метрикам победители разные: минимум списаний даёт общее расписание, худшее по прибыли, а максимум доступности — полная цена с наибольшими списаниями. Важная деталь: на валидации ДП уступало расписанию по типу дня на 18,39, зато опережало расписание с общим прогнозом (+34,32). Сезонный сдвиг и оптимизм отбора объясняют смену лидера».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Результаты · Основное сравнение</span><span>122 тестовые даты · Q = 17 · β = 0,8 · ρ = 1</span></div>
-        <h2>ДП лидирует по прибыли, общее расписание — по минимуму списаний</h2>
-      </div>
-
-      <div class="slide-body">
-        <table style="font-size:16px;">
-          <thead>
-            <tr>
-              <th>Политика</th>
-              <th class="num">Прибыль, усл. ед./вечер</th>
-              <th class="num">Списано, шт.</th>
-              <th class="num">Пусто к 18:45</th>
-              <th class="num">Ср. уценок</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-highlight">
-              <td><strong>Динамическое программирование (ДП)</strong></td>
-              <td class="num c-forecast" style="font-size:18px; font-weight:800;">831,38</td>
-              <td class="num">1,27</td>
-              <td class="num">65,7%</td>
-              <td class="num">0,81</td>
-            </tr>
-            <tr>
-              <td><span class="c-forecast" style="font-weight:700;">Расписание при общем прогнозе</span></td>
-              <td class="num" style="font-weight:700;">808,04</td>
-              <td class="num">1,54</td>
-              <td class="num">67,1%</td>
-              <td class="num">1,01</td>
-            </tr>
-            <tr>
-              <td>Порог по остатку</td>
-              <td class="num">803,05</td>
-              <td class="num">0,80</td>
-              <td class="num">73,8%</td>
-              <td class="num">0,95</td>
-            </tr>
-            <tr>
-              <td>Цена 67 с 18:30</td>
-              <td class="num">799,81</td>
-              <td class="num">1,28</td>
-              <td class="num">69,1%</td>
-              <td class="num">0,55</td>
-            </tr>
-            <tr>
-              <td>Полная цена (100)</td>
-              <td class="num">785,90</td>
-              <td class="num">2,23</td>
-              <td class="num best-cell-pos">61,5%</td>
-              <td class="num">0,00</td>
-            </tr>
-            <tr>
-              <td><span class="c-daytype" style="font-weight:700;">Расписание по типу дня</span></td>
-              <td class="num" style="font-weight:700;">785,12</td>
-              <td class="num">0,87</td>
-              <td class="num">77,1%</td>
-              <td class="num">1,36</td>
-            </tr>
-            <tr>
-              <td>Общее расписание</td>
-              <td class="num">741,71</td>
-              <td class="num best-cell-pos">0,76</td>
-              <td class="num">79,9%</td>
-              <td class="num">1,38</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout neutral" style="font-size:15px; padding:12px 18px;">
-          <strong>Валидация vs тест:</strong> на валидации ДП уступало расписанию по типу дня (−18,39), но стабильно выигрывало у расписания при общем прогнозе (+34,32 на валидации и +23,34 на тесте).
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Выделен лучший показатель в каждом столбце · Прибыль и минимизация отходов находятся в парето-компромиссе</span>
-        <span>10 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 11 ==================== -->
-    <section class="slide" data-time="6:10–7:00 · 50 сек"
-      data-notes="«Один из главных содержательных результатов работы — бухгалтерское разложение двух выигрышей. Против расписания по типу дня ДП продаёт на 0,40 багета меньше (списания растут!), но экономит почти 88 единиц на скидках — это защита маржи (+46,26). Против расписания с тем же прогнозом механизм противоположный: ДП даёт чуть больше скидок (+4,92), но продаёт дополнительно 0,27 багета и сокращает списания (+23,34). Складывать оценки нельзя. Независимый точный расчёт подтвердил 46,48 против 46,26 (расхождение 0,22)».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Результаты · Экономический механизм</span><span>Два положительных эффекта — два разных канала</span></div>
-        <h2>В одном сравнении ДП экономит на скидках, в другом — продаёт больше</h2>
-      </div>
-
-      <div class="slide-body">
-        <!-- SVG Forest plot -->
-        <div class="card" style="padding:18px 24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span class="card-label" style="margin:0;">Разность прибыли «ДП минус расписание» и 95%-е доверительные интервалы (усл. ед./вечер)</span>
-            <span style="font-size:13px; color:var(--text-muted);">122 даты · Q = 17 · ρ = 1</span>
-          </div>
-
-          <svg viewBox="0 0 1080 182" width="100%" height="170" style="display:block;">
-            <!-- Ось X: x(v) = 280 + (v / 65) * 480 -->
-            <!-- x(0)=280, x(10)=353.8, x(20)=427.7, x(30)=501.5, x(40)=575.4, x(50)=649.2, x(60)=723.1 -->
-            <line x1="280" y1="18" x2="280" y2="146" stroke="#0f172a" stroke-width="2"/>
-            <line x1="354" y1="18" x2="354" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="428" y1="18" x2="428" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="502" y1="18" x2="502" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="575" y1="18" x2="575" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="649" y1="18" x2="649" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="723" y1="18" x2="723" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-
-            <!-- Метки оси X -->
-            <text x="280" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">0</text>
-            <text x="354" y="168" text-anchor="middle" font-size="13" fill="#64748b">+10</text>
-            <text x="428" y="168" text-anchor="middle" font-size="13" fill="#64748b">+20</text>
-            <text x="502" y="168" text-anchor="middle" font-size="13" fill="#64748b">+30</text>
-            <text x="575" y="168" text-anchor="middle" font-size="13" fill="#64748b">+40</text>
-            <text x="649" y="168" text-anchor="middle" font-size="13" fill="#64748b">+50</text>
-            <text x="723" y="168" text-anchor="middle" font-size="13" fill="#64748b">+60</text>
-
-            <!-- Ряд 1: По типу дня (mean 46.26 -> x=621.6; CI [31.23..61.24] -> [510.6..732.2]) -->
-            <text x="262" y="52" text-anchor="end" font-size="16" font-weight="800" fill="#c2410c">По типу дня</text>
-            <text x="262" y="70" text-anchor="end" font-size="12" fill="#64748b">замена готового правила</text>
-            <line x1="511" y1="54" x2="732" y2="54" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
-            <line x1="511" y1="45" x2="511" y2="63" stroke="#c2410c" stroke-width="2.5"/>
-            <line x1="732" y1="45" x2="732" y2="63" stroke="#c2410c" stroke-width="2.5"/>
-            <circle cx="622" cy="54" r="8" fill="#c2410c"/>
-            <text x="782" y="50" font-size="20" font-weight="800" fill="#c2410c">+46,26 (+5,9%)</text>
-            <text x="782" y="70" font-size="13" fill="#64748b">95% ДИ: [31,23; 61,24] · побед 87/122</text>
-
-            <!-- Ряд 2: При общем прогнозе (mean 23.34 -> x=452.4; CI [12.79..34.40] -> [374.4..534.0]) -->
-            <text x="262" y="114" text-anchor="end" font-size="16" font-weight="800" fill="#1d4ed8">При общем прогнозе</text>
-            <text x="262" y="132" text-anchor="end" font-size="12" fill="#64748b">один прогноз, пересмотр цены</text>
-            <line x1="374" y1="116" x2="534" y2="116" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
-            <line x1="374" y1="107" x2="374" y2="125" stroke="#1d4ed8" stroke-width="2.5"/>
-            <line x1="534" y1="107" x2="534" y2="125" stroke="#1d4ed8" stroke-width="2.5"/>
-            <circle cx="452" cy="116" r="8" fill="#1d4ed8"/>
-            <text x="782" y="112" font-size="20" font-weight="800" fill="#1d4ed8">+23,34 (+2,9%)</text>
-            <text x="782" y="132" font-size="13" fill="#64748b">95% ДИ: [12,79; 34,40] · побед 55/122</text>
-          </svg>
-        </div>
-
-        <div class="grid-2">
-          <div class="card daytype">
-            <div class="card-label">Механизм 1 · Против «по типу дня» = Защита маржи</div>
-            <p style="font-size:16px; color:var(--text-main); line-height:1.5;">
-              • Продано всего: <strong>−0,40 шт.</strong> (списания <strong>растут</strong>)<br/>
-              • Сумма скидок: <strong>−87,97</strong> (продажи за 100 выше на 5,90 шт.)<br/>
-              <span style="font-size:14px; color:var(--text-body);">Точное разложение: −39,72 + 87,97 − 1,99 = <strong>+46,26</strong></span>
-            </p>
-          </div>
-          <div class="card forecast">
-            <div class="card-label">Механизм 2 · При общем прогнозе = Сбыт и отходы</div>
-            <p style="font-size:16px; color:var(--text-main); line-height:1.5;">
-              • Продано всего: <strong>+0,27 шт.</strong> (списания <strong>падают</strong>)<br/>
-              • Сумма скидок: <strong>+4,92</strong> (точечная уценка в слабые дни)<br/>
-              <span style="font-size:14px; color:var(--text-body);">Точное разложение: +26,921 − 4,923 + 1,346 = <strong>+23,344</strong></span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Оценки вложенные (разница расписаний = 22,92) · Точное условное ожидание для основной пары: 46,48 vs 46,26 (Δ = 0,22)</span>
-        <span>11 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 12 ==================== -->
-    <section class="slide" data-time="7:00–7:45 · 45 сек"
-      data-notes="«Теперь ответим на главный вопрос: что будет, если без предварительного объявления теряется часть дополнительного спроса (базовые продажи X_t сохраняются)? При общем прогнозе средняя разница меняет знак уже между 20% (+8,05) и 30% (−0,12, интервал от −6,99 до 7,40), а при 40% проигрыш статистически значим. Относительно расписания по типу дня переход происходит лишь между 50 и 60%. При потере 50% выбор базы буквально меняет знак управленческой рекомендации».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Результаты · Штраф за отсутствие объявления</span><span>122 тестовые даты · Q = 17 · β = 0,8</span></div>
-        <h2>При общем прогнозе средняя разница меняет знак между 20 и 30% потерь</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="card" style="padding:16px 22px;">
-          <svg viewBox="0 0 1080 390" width="100%" height="365" style="display:block;">
-            <!-- График: left=82, right=822 (width=740), top=26, bottom=326 (height=300) -->
-            <!-- X: 0..100% -> x(p) = 82 + p*7.4 -->
-            <!-- Y: +60..-70 (span 130) -> y(v) = 26 + ((60-v)/130)*300 -->
-
-            <!-- Горизонтальная сетка -->
-            <line x1="82" y1="26"  x2="822" y2="26"  stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="82" y1="72"  x2="822" y2="72"  stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="82" y1="118" x2="822" y2="118" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <!-- Нулевая линия y(0) = 164.5 -->
-            <line x1="82" y1="164.5" x2="822" y2="164.5" stroke="#0f172a" stroke-width="2"/>
-            <line x1="82" y1="211" x2="822" y2="211" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="82" y1="257" x2="822" y2="257" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-            <line x1="82" y1="303" x2="822" y2="303" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-
-            <!-- Ось Y -->
-            <line x1="82" y1="26" x2="82" y2="326" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="70" y="30"  text-anchor="end" font-size="13" fill="#64748b">+60</text>
-            <text x="70" y="76"  text-anchor="end" font-size="13" fill="#64748b">+40</text>
-            <text x="70" y="122" text-anchor="end" font-size="13" fill="#64748b">+20</text>
-            <text x="70" y="169" text-anchor="end" font-size="14" font-weight="800" fill="#0f172a">0</text>
-            <text x="70" y="215" text-anchor="end" font-size="13" fill="#64748b">−20</text>
-            <text x="70" y="261" text-anchor="end" font-size="13" fill="#64748b">−40</text>
-            <text x="70" y="307" text-anchor="end" font-size="13" fill="#64748b">−60</text>
-
-            <text x="20" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" transform="rotate(-90 20 176)">ДП минус расписание, усл. ед./вечер</text>
-
-            <!-- Подсветка зон смены знака -->
-            <rect x="230" y="26" width="74" height="300" fill="#eff6ff" opacity="0.7"/>
-            <rect x="452" y="26" width="74" height="300" fill="#fff7ed" opacity="0.75"/>
-
-            <!-- Метки оси X (0%..100%) -->
-            <text x="82"  y="348" text-anchor="middle" font-size="13" fill="#475569">0%</text>
-            <text x="156" y="348" text-anchor="middle" font-size="13" fill="#475569">10%</text>
-            <text x="230" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">20%</text>
-            <text x="304" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">30%</text>
-            <text x="378" y="348" text-anchor="middle" font-size="13" fill="#475569">40%</text>
-            <text x="452" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">50%</text>
-            <text x="526" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">60%</text>
-            <text x="600" y="348" text-anchor="middle" font-size="13" fill="#475569">70%</text>
-            <text x="674" y="348" text-anchor="middle" font-size="13" fill="#475569">80%</text>
-            <text x="748" y="348" text-anchor="middle" font-size="13" fill="#475569">90%</text>
-            <text x="822" y="348" text-anchor="middle" font-size="13" fill="#475569">100%</text>
-            <text x="452" y="376" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Потерянная доля дополнительного спроса без объявления (1 − ρ)</text>
-
-            <!-- 95% ДИ при 30% для общего прогноза: [-6.99 .. +7.40] -> y=[180.6 .. 147.4] -->
-            <line x1="304" y1="147.4" x2="304" y2="180.6" stroke="#1d4ed8" stroke-width="2.5"/>
-            <line x1="297" y1="147.4" x2="311" y2="147.4" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="297" y1="180.6" x2="311" y2="180.6" stroke="#1d4ed8" stroke-width="2"/>
-
-            <!-- Линия 1: По типу дня (#c2410c) без сглаживания -->
-            <!-- 0:57.7, 10:75.1, 20:93.0, 30:111.9, 40:131.9, 50:151.7, 60:171.9, 70:192.0, 80:213.3, 90:235.6, 100:257.3 -->
-            <polyline fill="none" stroke="#c2410c" stroke-width="3.5"
-              points="82,57.7 156,75.1 230,93.0 304,111.9 378,131.9 452,151.7 526,171.9 600,192.0 674,213.3 748,235.6 822,257.3"/>
-
-            <!-- Линия 2: При общем прогнозе (#1d4ed8) без сглаживания -->
-            <!-- 0:110.6, 10:128.0, 20:145.9, 30:164.8, 40:184.8, 50:204.6, 60:224.8, 70:244.9, 80:266.2, 90:288.5, 100:310.2 -->
-            <polyline fill="none" stroke="#1d4ed8" stroke-width="3.5"
-              points="82,110.6 156,128.0 230,145.9 304,164.8 378,184.8 452,204.6 526,224.8 600,244.9 674,266.2 748,288.5 822,310.2"/>
-
-            <!-- Точки на обеих линиях -->
-            <g fill="#c2410c">
-              <circle cx="82"  cy="57.7"  r="4.5"/><circle cx="156" cy="75.1"  r="4"/>
-              <circle cx="230" cy="93.0"  r="4"/><circle cx="304" cy="111.9" r="4"/>
-              <circle cx="378" cy="131.9" r="4"/><circle cx="452" cy="151.7" r="6"/>
-              <circle cx="526" cy="171.9" r="6"/><circle cx="600" cy="192.0" r="4"/>
-              <circle cx="674" cy="213.3" r="4"/><circle cx="748" cy="235.6" r="4"/>
-              <circle cx="822" cy="257.3" r="4.5"/>
-            </g>
-            <g fill="#1d4ed8">
-              <circle cx="82"  cy="110.6" r="4.5"/><circle cx="156" cy="128.0" r="4"/>
-              <circle cx="230" cy="145.9" r="6"/><circle cx="304" cy="164.8" r="6"/>
-              <circle cx="378" cy="184.8" r="4"/><circle cx="452" cy="204.6" r="4"/>
-              <circle cx="526" cy="224.8" r="4"/><circle cx="600" cy="244.9" r="4"/>
-              <circle cx="674" cy="266.2" r="4"/><circle cx="748" cy="288.5" r="4"/>
-              <circle cx="822" cy="310.2" r="4.5"/>
-            </g>
-
-            <!-- Выноски у смены знака -->
-            <text x="225" y="135" text-anchor="end" font-size="13" font-weight="800" fill="#1d4ed8">+8,05</text>
-            <text x="315" y="182" text-anchor="start" font-size="13" font-weight="800" fill="#1d4ed8">−0,12</text>
-
-            <text x="452" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">+5,55</text>
-            <text x="536" y="186" text-anchor="start" font-size="13" font-weight="800" fill="#c2410c">−3,21</text>
-
-            <!-- Прямые текстовые подписи линий справа -->
-            <text x="836" y="253" font-size="15" font-weight="800" fill="#c2410c">Против «по типу дня»</text>
-            <text x="836" y="271" font-size="13" fill="#64748b">смена знака: 50–60%</text>
-
-            <text x="836" y="306" font-size="15" font-weight="800" fill="#1d4ed8">При общем прогнозе</text>
-            <text x="836" y="324" font-size="13" fill="#64748b">смена знака: 20–30%</text>
-
-            <!-- Заголовки зон -->
-            <text x="267" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">переход 20–30%</text>
-            <text x="489" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">переход 50–60%</text>
-          </svg>
-        </div>
-
-        <div class="callout" style="font-size:15px; padding:12px 18px;">
-          При потере <strong>30%</strong> и общем прогнозе средняя разница равна <strong>−0,12</strong> (95% ДИ: от −6,99 до 7,40); при <strong>40%</strong> ДП статистически значимо уступает (−8,79; ДИ [−17,41; −0,36]).
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Политики не перенастраивались; базовые продажи X<sub>t</sub> сохраняются у всех методов, добавка снижается у ДП и порогового правила</span>
-        <span>12 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 13 ==================== -->
-    <section class="slide" data-time="7:45–8:25 · 40 сек"
-      data-notes="«Два вывода о границах применимости. Во-первых, с ростом партии от 11 до 24 абсолютный выигрыш ДП при общем прогнозе вырастает в шесть раз — с +8,16 до +50,50. Но неочевидный факт: устойчивость к потере спроса для 17 и 24 остаётся в том же диапазоне 20–30%, потому что абсолютные потери от снижения ρ тоже растут. Во-вторых, при неверных предположениях о спросе простое правило выигрывает: при нулевой эластичности полная цена лучше ДП на 41,00, а при усиленном разбросе порог по остатку лучше на 19,13».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Результаты · Границы применимости и стресс-тесты</span><span>Масштаб партии и отрицательные результаты</span></div>
-        <h2>Когда простое правило выгоднее динамического программирования</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="card" style="padding:18px 24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span class="card-label" style="margin:0;">Влияние размера партии (122 тестовые даты, сравнение при общем прогнозе)</span>
-            <span class="tag tag-forecast">Неочевидный эффект масштаба</span>
-          </div>
-          <table style="font-size:16px;">
-            <thead>
-              <tr>
-                <th>Начальная партия Q</th>
-                <th class="num">Выигрыш ДП при ρ = 1</th>
-                <th class="center">Смена знака среднего</th>
-                <th>Замечание</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>11 багетов</strong> (малая)</td>
-                <td class="num"><strong>+8,16</strong></td>
-                <td class="center">30–40% потерь</td>
-                <td style="font-size:14px; color:var(--text-muted);">От порога статистически не отличается (+0,53)</td>
-              </tr>
-              <tr>
-                <td><strong>17 багетов</strong> (базовая)</td>
-                <td class="num c-forecast"><strong>+23,34</strong></td>
-                <td class="center c-forecast" style="font-weight:800;">20–30% потерь</td>
-                <td style="font-size:14px; color:var(--text-muted);">Относительно «по типу дня»: +46,26 (50–60%)</td>
-              </tr>
-              <tr class="row-highlight">
-                <td><strong>24 багета</strong> (крупная)</td>
-                <td class="num c-forecast"><strong>+50,50</strong></td>
-                <td class="center c-forecast" style="font-weight:800;">20–30% потерь</td>
-                <td style="font-size:14px; color:var(--text-main);">Абсолютный выигрыш ×2,2, но порог потерь <strong>не вырос</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2">
-          <div class="card neg">
-            <div class="card-label">Стресс-тест 1 · Скидка не добавляет спроса (β = 0)</div>
-            <div style="font-size:24px; font-weight:800; color:var(--c-neg); margin-bottom:6px;">Полная цена лучше ДП на +41,00</div>
-            <p style="font-size:15px; color:var(--text-body); line-height:1.45;">
-              95% ДИ проигрыша ДП: [−55,55; −27,68]. При добавке ∝ текущим продажам X<sub>t</sub> ДП также уступает полной цене (−2,03, неопределённо).
-            </p>
-          </div>
-          <div class="card neg">
-            <div class="card-label">Стресс-тест 2 · Усиленный разброс при том же среднем</div>
-            <div style="font-size:24px; font-weight:800; color:var(--c-neg); margin-bottom:6px;">Порог по остатку лучше ДП на +19,13</div>
-            <p style="font-size:15px; color:var(--text-body); line-height:1.45;">
-              95% ДИ проигрыша ДП: [−33,20; −5,21]. Простая эвристика робастнее к резким отклонениям от калиброванного распределения.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>При стратегическом ожидании объявленной скидки (перенос 25% базовых покупок) выигрыш ДП растёт до +29,80 при общем прогнозе</span>
-        <span>13 / 14</span>
-      </div>
-    </section>
-
-    <!-- ==================== СЛАЙД 14 ==================== -->
-    <section class="slide" data-time="8:25–9:00 · 35 сек"
-      data-notes="«Подведём итог. В модели при партии 17 и общем прогнозе пересмотр цены даёт +23,34 за вечер (+2,9%), но реальная потеря спроса без объявления и истинная ценовая эластичность по чекам одной пекарни не наблюдаются. Первый шаг до запуска — аудит точности учётных остатков. Затем — кластерный полевой пилот на сопоставимых магазинах с тремя группами: полная цена, объявленное расписание и уценка по остатку при одном прогнозе. Критерий — прибыль после затрат на смену ценников при контроле списаний и доступности».">
-      <div class="slide-head">
-        <div class="kicker-row"><span>Выводы и внедрение</span><span>Дизайн полевого эксперимента (RCT)</span></div>
-        <h2>Решение о запуске зависит от того, сколько покупок даёт объявление</h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="callout" style="font-size:17px;">
-          При Q = 17 и общем прогнозе адаптация даёт <strong>+23,34/вечер (+2,9%)</strong>, но исчезает при потере <strong>20–30%</strong> привлечённого спроса. По чекам одной пекарни фактические β и ρ не идентифицируются — необходим полевой тест.
-        </div>
-
-        <div class="card" style="padding:18px 24px;">
-          <div class="card-label">Шаг 1: аудит точности остатков на полке → Шаг 2: случайное распределение сопоставимых пекарен</div>
-          <table style="font-size:16px;">
-            <thead>
-              <tr>
-                <th style="width:32%;">Группа пилота (кластер = магазин)</th>
-                <th style="width:34%;">Ценовое правило</th>
-                <th style="width:34%;">Какой бизнес-вопрос закрывает</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Полная цена</strong> (контроль)</td>
-                <td>Вечерние скидки не применяются</td>
-                <td>Окупается ли ценовое стимулирование в принципе</td>
-              </tr>
-              <tr>
-                <td><strong class="c-daytype">2. Объявленное расписание</strong></td>
-                <td>Календарь по прогнозу, публикуется в 17:30</td>
-                <td>Сколько приносит предсказуемая для клиента уценка</td>
-              </tr>
-              <tr class="row-highlight">
-                <td><strong class="c-forecast">3. Уценка по остатку</strong></td>
-                <td>Тот же прогноз + пересмотр каждые 15 мин</td>
-                <td>Окупается ли гибкость с учётом потерь трафика</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2" style="gap:20px;">
-          <div class="card" style="padding:14px 20px;">
-            <strong style="font-size:15px;">Критерий решения и защитные пороги:</strong>
-            <span style="font-size:14px; color:var(--text-body);"> чистая прибыль на магазин в день после затрат на перемаркировку, при заранее заданных лимитах списаний и ранней распродажи.</span>
-          </div>
-          <div class="card" style="padding:14px 20px;">
-            <strong style="font-size:15px;">Причинная оговорка:</strong>
-            <span style="font-size:14px; color:var(--text-body);"> трёхгрупповой тест выбирает лучшую политику; для отдельной оценки параметра ρ нужно рандомизировать объявление одного и того же расписания.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Ограничения внешней валидности: 1 пекарня, 1 SKU, 22 тестовые недели, без пополнений и кросс-товарной каннибализации</span>
-        <span>14 / 14</span>
-      </div>
-    </section>
-
-  </div>
-</div>
-
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#202832;--dim:#516070;--blue:#355f80;--line:#d6dde2}
+body{background:#e2e6e9;color:var(--ink);font:25px/1.35 "Helvetica Neue",Arial,sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
+#stage{height:calc(100vh - 48px);display:grid;place-items:center;position:relative}
+#deck{position:absolute;width:1280px;height:720px}
+.slide{display:none;position:relative;background:white;width:1280px;height:720px;padding:58px 76px 60px;flex-direction:column}
+.slide.active{display:flex}
+h1,h2{font-weight:600;letter-spacing:-.032em;line-height:1.13}
+h1{font-size:66px;max-width:950px}
+h2{font-size:44px}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;padding-top:12px}
+footer{position:absolute;bottom:22px;right:60px;color:#687681;font-size:17px}
+p{max-width:1115px}strong,b{font-weight:600}
+.small,small{font-size:21px;color:var(--dim)}
+.accent,.best{color:var(--blue);font-weight:600}
+.cover{justify-content:center;padding-left:96px}
+.cover p{font-size:32px;max-width:875px;color:var(--dim);margin-top:30px}
+.cover small{position:absolute;top:80px;letter-spacing:.02em}
+.cover b{position:absolute;bottom:74px;font-size:25px}
+table{width:100%;border-collapse:collapse;font-size:24px;line-height:1.25}
+th,td{text-align:right;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:21px;color:var(--dim);font-weight:500;border-color:#96a6b1}
+th:first-child,td:first-child,.left :is(th,td){text-align:left}
+tr:last-child td{border-bottom:0}
+.left td:first-child{width:33%}
+.compact :is(th,td){padding:11px 12px}
+.best{background:#eff4f7}
+.list{display:grid;gap:16px}
+.item{display:grid;grid-template-columns:310px 1fr;gap:34px;align-items:baseline}
+.item b{color:var(--blue)}
+.eq{font:italic 35px Georgia,serif;text-align:center}
+sub,sup{font-size:.68em}
+.line{display:flex;justify-content:space-between;margin:0 40px;position:relative}
+.line:before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:#a5b3be}
+.line span{position:relative;width:0;display:grid;justify-items:center;justify-content:center;gap:14px}
+.line span:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.line span:last-child:before{background:var(--ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-size:21px}
+svg .axis{fill:var(--dim);font-size:19px}
+svg .num{font-size:25px;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1.09fr;align-items:center;gap:50px}
+.cols p{font-size:23px}
+.head{font-weight:600;font-size:27px;margin-bottom:8px}
+#progress-bar{height:2px;position:fixed;bottom:48px;background:var(--blue)}
+#controls,.ctrl-group{display:flex;align-items:center;gap:12px}
+#controls{height:48px;padding:0 14px;justify-content:space-between;background:#283440;color:white;font-size:14px}
+button{color:white;background:transparent;border:0;padding:8px;font:inherit;cursor:pointer}
+button:hover,button.active{background:#495766}
+#notes-drawer{display:none;position:fixed;bottom:48px;left:0;right:0;padding:24px 6%;background:white;border-top:1px solid var(--line);font-size:19px;max-height:42vh;overflow:auto}
+#notes-drawer.open{display:block}.timing{color:var(--dim);font-size:16px;margin:6px 0}
+@media(max-width:900px){.ctrl-group:nth-child(2){display:none}#controls,.ctrl-group{gap:1px;font-size:12px;padding:0}}
+@page{size:1280px 720px;margin:0}
+@media print{
+body{overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#controls,#notes-drawer,#progress-bar{display:none!important}
+#stage,#deck{display:block;position:static;height:auto;transform:none!important}
+.slide{display:flex;break-inside:avoid;break-after:page}
+.slide:last-child{break-after:auto}
+}
+</style></head>
+<body><div id="stage"><div id="deck">
+<section class="slide active cover" data-time="0:00–0:25 · 25 сек" data-notes="До закрытия полтора часа. Стоит ли заранее объявить время скидки или лучше посмотреть, как идут продажи, и менять цену по ситуации? Я сравнил оба варианта на данных одной пекарни.">
+<small>DRC² · Исследовательский проект</small>
+<h1>Когда пекарне выгодна<br>уценка по остатку?</h1>
+<p>Сравнение фиксированного расписания скидок<br>и динамического ценообразования</p>
+<b>Пришибилович Матвей</b>
+</section>
+<section class="slide" data-time="0:25–1:00 · 35 сек" data-notes="«Это задача DRC² с двумя сопряжёнными ресурсами. Каждая продажа расходует один багет, а каждое снижение цены необратимо расходует одну из двух возможностей сменить ценник — даже если никто ничего не купил. Если в 18:00 снизить цену со 100 до 90, клиенты, готовые заплатить 100, тоже купят за 90, и вернуть полную цену нельзя. Если цену удержать, растёт риск списаний. Решение связывает текущую выручку с оставшимися возможностями до 19:00».">
+<h2>Постановка задачи</h2><main><p>В 17:30 на полке 17 багетов. Пекарня закрывается в 19:00.</p><p class="small">Для основного сценария взяли медиану вечерних продаж за 2021 год. Запас на полке в чеках не указан.</p>
+<div class="line"><span>17:30</span><span>17:45</span><span>18:00</span><span>18:15</span><span>18:30</span><span>18:45</span><span>19:00</span></div>
+<div class="list">
+<p>Каждые 15 минут выбираем цену из четырёх вариантов: 100, 90, 80 или 67.</p>
+<p>За вечер цену можно снизить дважды. Повышать её нельзя.</p>
+<p>Запас не пополняется. В 19:00 оставшиеся багеты списывают.</p>
+<p>В момент выбора цены будущий спрос неизвестен.</p></div>
+<p class="accent">Цель - максимизировать ожидаемую прибыль за вечер.</p></main><footer>2 / 14</footer>
+</section>
+<section class="slide" data-time="1:00–1:30 · 30 сек" data-notes="Зависимость оптимальной цены от времени и остатка известна давно. Но расписание, рассчитанное заранее, уже учитывает ожидаемый спрос. Поэтому сравним два способа назначить цену при одинаковом прогнозе. Затем проверим, насколько вывод зависит от реакции покупателей на объявление скидки.">
+<h2>Литература и исследовательские вопросы</h2><main><table class="left"><tr><th>Работа</th><th>Результат</th></tr>
+<tr><td>Gallego &amp; van Ryzin (1994)</td><td>Оптимальная цена зависит от остатка и времени до закрытия.</td></tr>
+<tr><td>Ma et al. (2021)</td><td>Заранее рассчитанное расписание может быть близко к оптимальной адаптивной стратегии.</td></tr>
+<tr><td>Mersereau &amp; Zhang (2012)</td><td>Ожидание скидки влияет на поведение покупателей.</td></tr>
+<tr><td>Sanders (2024)</td><td>Динамические цены влияют на прибыль и списания.</td></tr>
+</table>
+<p><b>1.</b> Сколько приносит пересмотр цены по остатку, если оба метода используют один и тот же прогноз спроса?</p>
+<p><b>2.</b> Когда выгоднее объявить расписание скидок заранее?</p></main><footer>3 / 14</footer>
+</section>
+<section class="slide" data-time="1:30–2:05 · 35 сек" data-notes="«Из 600 дат журнала мы оставили 484 вечера, когда с 16:00 до 17:30 работала касса; нулевые вечера по багетам сохранены. На примере 3 января: до 17:30 продано 10 багетов, что определяет слабый тип дня (≤ 12 по медиане обучения). Всё правее границы алгоритм заранее не видит. Разбиение строго хронологическое — между валидацией и тестом средние продажи выросли с 13,04 до 23,03 багета, что проверяет устойчивость правил к смене сезона».">
+<h2>Данные</h2><main><p>French Bakery Daily Sales. В 234 005 записях выделили 484 вечера продаж багетов.</p><table class="compact"><tr><th>Выборка</th><th>Период</th><th>Вечеров</th><th>Багетов за вечер, в среднем</th></tr>
+<tr><td>Обучение</td><td>2021 год</td><td>269</td><td>18,14</td></tr>
+<tr><td>Валидация</td><td>Январь - апрель 2022</td><td>93</td><td>13,04</td></tr>
+<tr><td>Тест</td><td>Май - сентябрь 2022</td><td>122</td><td>23,03</td></tr>
+</table><div><p class="head">Продажи 3 января 2022 года, шт.</p><table class="compact"><tr><th>16:00-17:30</th><th>17:30</th><th>17:45</th><th>18:00</th><th>18:15</th><th>18:30</th><th>18:45</th></tr>
+<tr><td><b>10</b></td><td>1</td><td>3</td><td>0</td><td>2</td><td>2</td><td>0</td></tr>
+</table></div>
+<p>С 16:00 до 17:30 продали 10 багетов. Это первый тип дня: до 12 багетов включительно. Порог 12 взяли по медиане продаж за эти полтора часа в 2021 году.</p>
+<p class="small">В чеках нет остатков на полке и данных о реакции покупателей на скидки.</p></main><footer>4 / 14</footer>
+</section>
+<section class="slide" data-time="2:05–2:40 · 35 сек" data-notes="В формуле p и y обозначают цену и продажи за интервал, Q - начальный запас, I₇ - остаток к закрытию. Себестоимость учитывается один раз для всей партии. Списание добавляет ещё пять единиц за утилизацию каждого оставшегося багета. Цены и затраты заданы в условных единицах.">
+<h2>Целевая функция и метрики</h2><main><div class="eq">Π = <span style="display:inline-grid;vertical-align:middle;line-height:1;font-size:19px"><span>6</span><span style="font-size:38px">∑</span><span>t=1</span></span> p<sub>t</sub> y<sub>t</sub> − 40Q − 5I<sub>7</sub></div>
+<p>Пример симуляции 3 января. Из 17 багетов продали 10, списали 7.</p><table class=""><tr><th>Составляющая</th><th>Расчёт</th><th>Сумма, усл. ед.</th></tr>
+<tr><td>Выручка</td><td>4 × 100 + 6 × 80</td><td>880</td></tr>
+<tr><td>Себестоимость партии</td><td>17 × 40</td><td>−680</td></tr>
+<tr><td>Утилизация остатка</td><td>7 × 5</td><td>−35</td></tr>
+<tr class="best"><td>Прибыль</td><td>880 − 680 − 35</td><td>165</td></tr>
+</table><p>Также измеряем списания, долю вечеров с пустой полкой к 18:45 и число уценок. Проверяем соблюдение ограничений.</p></main><footer>5 / 14</footer>
+</section>
+<section class="slide" data-time="2:40–3:20 · 40 сек" data-notes="Мы разделили 269 обучающих вечеров на два типа по продажам до старта: до 12 багетов включительно и больше 12. Для каждого из шести интервалов в каждой группе посчитали частоты продаж и среднее. Симулятор берёт фактические продажи конкретного вечера и использует обучающее среднее для случайной добавки. Прогноз использует распределение из обучения, будущих чеков он не видит. Параметры β и ρ по этим данным оценить нельзя. В основном сценарии β = 0,8 и ρ = 1. Продажи ограничены наличным запасом.">
+<h2>Как моделируем спрос</h2><main><div class="cols">
+<svg role="img" aria-label="В 18:30 и 18:45 симулятор добавил по одной покупке" viewBox="0 0 515 405">
+<text x="16" y="28" text-anchor="start" class="" style="fill:var(--ink)">3 января · Продажи за 15 минут, шт.</text>
+<line x1="10" y1="65" x2="41" y2="65" stroke="#a8b2ba" stroke-width="15"/>
+<text x="52" y="72" text-anchor="start" class="" style="fill:var(--ink)">Чеки</text>
+<line x1="145" y1="65" x2="175" y2="65" stroke="#355f80" stroke-width="15"/>
+<text x="187" y="72" text-anchor="start" class="" style="fill:var(--ink)">Покупки из-за скидки</text>
+<line x1="6" y1="295" x2="505" y2="295" stroke="#d6dde2" stroke-width="1"/>
+<line x1="46" y1="295" x2="46" y2="239" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="46" y1="239" x2="46" y2="239" stroke="#355f80" stroke-width="45"/>
+<text x="46" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">17:30</text>
+<text x="46" y="229" text-anchor="middle" class="" style="fill:var(--ink)">1</text>
+<line x1="129" y1="295" x2="129" y2="127" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="129" y1="127" x2="129" y2="127" stroke="#355f80" stroke-width="45"/>
+<text x="129" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">17:45</text>
+<text x="129" y="117" text-anchor="middle" class="" style="fill:var(--ink)">3</text>
+<line x1="212" y1="295" x2="212" y2="295" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="212" y1="295" x2="212" y2="295" stroke="#355f80" stroke-width="45"/>
+<text x="212" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">18:00</text>
+<text x="212" y="285" text-anchor="middle" class="" style="fill:var(--ink)">0</text>
+<line x1="295" y1="295" x2="295" y2="183" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="295" y1="183" x2="295" y2="183" stroke="#355f80" stroke-width="45"/>
+<text x="295" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">18:15</text>
+<text x="295" y="173" text-anchor="middle" class="" style="fill:var(--ink)">2</text>
+<line x1="378" y1="295" x2="378" y2="183" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="378" y1="183" x2="378" y2="127" stroke="#355f80" stroke-width="45"/>
+<text x="378" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">18:30</text>
+<text x="378" y="117" text-anchor="middle" class="" style="fill:var(--ink)">3</text>
+<line x1="461" y1="295" x2="461" y2="295" stroke="#a8b2ba" stroke-width="45"/>
+<line x1="461" y1="295" x2="461" y2="239" stroke="#355f80" stroke-width="45"/>
+<text x="461" y="327" text-anchor="middle" class="axis" style="fill:var(--ink)">18:45</text>
+<text x="461" y="229" text-anchor="middle" class="" style="fill:var(--ink)">1</text>
+<text x="256" y="385" text-anchor="middle" class="" style="fill:var(--ink)">8 по чекам + 2 в симуляции = 10 продаж</text></svg>
+<div class="list"><div class="eq">D<sub>t</sub>(p) = X<sub>t</sub> + N<sub>t</sub>(p)</div>
+<p>К продажам из чеков <i>X<sub>t</sub></i> добавляем случайное число покупок из-за скидки.</p>
+<div class="eq" style="font-size:29px">N<sub>t</sub>(p) ∼ <span style="font-style:normal">Poisson</span>(βρμ<sub>g,t</sub> · (100 − p) / 33)</div>
+<p><b>По обучающим данным</b> для каждого типа дня и интервала оценили средние продажи <i>μ<sub>g,t</sub></i> для симулятора и распределение продаж для прогноза.</p>
+<p><b>В сценарии задали</b> силу отклика на скидку <i>β</i> и долю дополнительных покупок <i>ρ</i>, которая сохраняется без объявления.</p></div></div>
+<p class="small">В базовом сценарии скидка 33% добавляет в среднем 80% от μ<sub>g,t</sub>. Без объявления отклик тот же.</p></main><footer>6 / 14</footer>
+</section>
+<section class="slide" data-time="3:20–4:10 · 50 сек" data-notes="«Динамическое программирование идёт обратным ходом от 19:00, где каждый непроданный багет стоит −5. На каждом шаге для каждой допустимой цены считается сумма ожидаемой выручки за 15 минут и продолженной ценности оставшегося запаса. В 18:00 при 13 багетах оптимально снизить цену до 90 (927,19 против 921,45). За следующие 15 минут продаж нет — остаток всё ещё 13, но времени меньше и 100 уже запрещена. Теперь 80 обходит 90 (709,82 против 703,98), и алгоритм использует вторую уценку».">
+<h2>Как выбираем цену</h2><main><p>Динамическое программирование (ДП) учитывает время, запас, цену и лимит уценок.</p>
+<p class="accent">Для каждой цены складываем ожидаемую выручку за 15 минут и будущую ценность остатка с учётом списаний.</p>
+<div><p class="head">3 января. В обоих случаях на полке 13 багетов</p><table class="compact"><tr><th>Цена</th><th>Оценка в 18:00, усл. ед.</th><th>Оценка в 18:15, усл. ед.</th></tr>
+<tr><td>100</td><td>921,45</td><td>Недоступна</td></tr>
+<tr><td>90</td><td><b class="accent">927,19</b></td><td>703,98</td></tr>
+<tr><td>80</td><td>908,75</td><td><b class="accent">709,82</b></td></tr>
+<tr><td>67</td><td>824,66</td><td>690,64</td></tr>
+</table></div><p>Продаж за 15 минут нет. Времени осталось меньше, и ДП снижает цену с 90 до 80.</p></main><footer>7 / 14</footer>
+</section>
+<section class="slide" data-time="4:10–4:50 · 40 сек" data-notes="Сначала выбрали правила по обучающим данным и валидации. Для каждого правила воспроизвели те же реальные дни и те же случайные потоки в симуляторе. Повторы нужны, чтобы уменьшить влияние случайной добавки спроса. Независимых дат от этого больше не становится. Проверили запас, допустимые цены, запрет повышения и лимит в две уценки.">
+<h2>Сравниваемые методы</h2><main><table class="left compact"><tr><th>Метод</th><th>Как определяем цену</th></tr>
+<tr><td>Полная цена</td><td>100 весь вечер</td></tr>
+<tr><td>Одна уценка</td><td>Снижаем цену до 67 в 18:30</td></tr>
+<tr><td>Общее расписание</td><td>Одно расписание для всех дней</td></tr>
+<tr><td>Расписание по типу дня</td><td>Выбираем одно из двух расписаний по продажам до 17:30</td></tr>
+<tr><td>Расписание с прогнозом ДП</td><td>Заранее выбираем лучшее расписание по модели спроса ДП</td></tr>
+<tr><td>Порог по остатку</td><td>Снижаем цену, если остаток превышает порог</td></tr>
+<tr><td>ДП</td><td>Пересматриваем цену каждые 15 минут по остатку</td></tr>
+</table><p>Для всех методов взяли одни и те же 122 тестовых вечера и 128 повторов на дату.</p><p class="small">Нарушений ограничений по запасу, ценам и числу уценок не обнаружили.</p></main><footer>8 / 14</footer>
+</section>
+<section class="slide" data-time="4:50–5:25 · 35 сек" data-notes="В обоих сравнениях ДП одно и то же. Меняется только расписание. Первое выбираем по результатам на валидации, второе по той же модели, которой пользуется ДП. На примере 3 января второе расписание сохраняет цену 90 до 18:30. ДП уже в 18:15 видит 13 багетов на полке и снижает цену до 80.">
+<h2>С чем сравниваем ДП</h2><main><div class="item"><b>По типу дня</b><p>Для каждого типа дня из 64 расписаний выбираем то, которое дало наибольшую среднюю прибыль на валидации.</p></div><div class="item"><b>С прогнозом ДП</b><p>Из тех же 64 расписаний выбираем лучшее по ожидаемой прибыли, используя ту же модель спроса, что и ДП.</p></div>
+<div><p class="head">Цены 3 января при начальном запасе 17 багетов</p><table class=""><tr><th>Метод</th><th>17:30</th><th>17:45</th><th>18:00</th><th>18:15</th><th>18:30</th><th>18:45</th></tr>
+<tr><td>Расписание по типу дня</td><td>90</td><td>90</td><td>90</td><td>90</td><td>67</td><td>67</td></tr>
+<tr><td>Расписание с прогнозом ДП</td><td>100</td><td>100</td><td>90</td><td><b>90</b></td><td>80</td><td>80</td></tr>
+<tr><td>ДП</td><td>100</td><td>100</td><td>90</td><td><b class="accent">80</b></td><td>80</td><td>80</td></tr>
+</table></div>
+<p>Оба расписания фиксируются в 17:30. В этом примере ДП снижает цену до 80 на 15 минут раньше, чем расписание с тем же прогнозом.</p></main><footer>9 / 14</footer>
+</section>
+<section class="slide" data-time="5:25–6:10 · 45 сек" data-notes="Общее расписание даёт меньше всего списаний, но и самую низкую среднюю прибыль. На валидации ДП уступало расписанию по типу дня на 18,39, а на тесте выиграло 46,26. Средние продажи на этих выборках заметно различались. При общем прогнозе выигрыш был положительным в обоих случаях: 34,32 на валидации и 23,34 на тесте.">
+<h2>Результаты эксперимента</h2><main><p>122 тестовых вечера, 17 багетов. Отклик на скидку одинаков с объявлением и без него.</p><table class="compact"><tr><th>Метод</th><th>Прибыль за вечер,<br>усл. ед.</th><th>Списано за вечер,<br>шт.</th><th>Пустая полка<br>к 18:45</th></tr>
+<tr class="best"><td>ДП</td><td>831,38</td><td>1,27</td><td>65,7%</td></tr>
+<tr><td>Расписание с прогнозом ДП</td><td>808,04</td><td>1,54</td><td>67,1%</td></tr>
+<tr><td>Порог по остатку</td><td>803,05</td><td>0,80</td><td>73,8%</td></tr>
+<tr><td>Одна уценка</td><td>799,81</td><td>1,28</td><td>69,1%</td></tr>
+<tr><td>Полная цена</td><td>785,90</td><td>2,23</td><td>61,5%</td></tr>
+<tr><td>Расписание по типу дня</td><td>785,12</td><td>0,87</td><td>77,1%</td></tr>
+<tr><td>Общее расписание</td><td>741,71</td><td>0,76</td><td>79,9%</td></tr>
+</table><p>У ДП выше всего прибыль, у общего расписания меньше всего списаний.</p></main><footer>10 / 14</footer>
+</section>
+<section class="slide" data-time="6:10–7:00 · 50 сек" data-notes="Для каждой даты усреднили разницу прибыли по 128 повторам. Для доверительных интервалов повторно выбирали целые недели из 22 тестовых недель, всего 2 000 раз. По сравнению с расписанием по типу дня ДП продаёт на 0,40 багета меньше, но экономит 87,97 на скидках. При общем прогнозе продаёт на 0,27 багета больше. Сохраняется 23,34 из 46,26, около половины выигрыша. Оставшуюся часть нельзя целиком приписать прогнозу, поскольку отличается и способ подбора расписания.">
+<h2>Сколько приносит пересмотр цены</h2><main><p>Разница прибыли ДП и расписания за вечер, усл. ед. Показаны средние и 95%-е доверительные интервалы для 122 дат при запасе 17 багетов.</p>
+<svg role="img" aria-label="Разница прибыли с расписанием по типу дня 46,26, интервал 31,23–61,24. С прогнозом ДП 23,34, интервал 12,79–34,40." viewBox="0 0 1128 218">
+<line x1="375.0" y1="12" x2="375.0" y2="178" stroke="#626c74" stroke-width="1"/>
+<text x="375.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">0</text>
+<line x1="450.0" y1="12" x2="450.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="450.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">10</text>
+<line x1="525.0" y1="12" x2="525.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="525.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">20</text>
+<line x1="600.0" y1="12" x2="600.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="600.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">30</text>
+<line x1="675.0" y1="12" x2="675.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="675.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">40</text>
+<line x1="750.0" y1="12" x2="750.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="750.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">50</text>
+<line x1="825.0" y1="12" x2="825.0" y2="178" stroke="#d6dde2" stroke-width="1"/>
+<text x="825.0" y="208" text-anchor="middle" class="axis" style="fill:var(--ink)">60</text>
+<text x="0" y="61" text-anchor="start" class="" style="fill:#626c74">Расписание по типу дня</text>
+<line x1="609.225" y1="54" x2="834.3" y2="54" stroke="#626c74" stroke-width="4"/>
+<line x1="609.225" y1="44" x2="609.225" y2="64" stroke="#626c74" stroke-width="3"/>
+<line x1="834.3" y1="44" x2="834.3" y2="64" stroke="#626c74" stroke-width="3"/><circle cx="721.95" cy="54" r="9" fill="#626c74"/>
+<text x="1120" y="62" text-anchor="end" class="num" style="fill:#626c74">+46,26 (+5,9%)</text>
+<text x="0" y="149" text-anchor="start" class="" style="fill:#355f80">Расписание с прогнозом ДП</text>
+<line x1="470.925" y1="142" x2="633.0" y2="142" stroke="#355f80" stroke-width="4"/>
+<line x1="470.925" y1="132" x2="470.925" y2="152" stroke="#355f80" stroke-width="3"/>
+<line x1="633.0" y1="132" x2="633.0" y2="152" stroke="#355f80" stroke-width="3"/><circle cx="550.05" cy="142" r="9" fill="#355f80"/>
+<text x="1120" y="150" text-anchor="end" class="num" style="fill:#355f80">+23,34 (+2,9%)</text></svg>
+<div class="list"><p>По сравнению с расписанием по типу дня ДП меньше тратит на скидки.</p>
+<p>При одинаковом прогнозе ДП продаёт на 0,27 багета больше за вечер.</p></div>
+<p class="accent">При одинаковом прогнозе сохраняется половина выигрыша ДП.</p></main><footer>11 / 14</footer>
+</section>
+<section class="slide" data-time="7:00–7:45 · 45 сек" data-notes="«Теперь ответим на главный вопрос: что будет, если без предварительного объявления теряется часть дополнительного спроса (базовые продажи X_t сохраняются)? При общем прогнозе средняя разница меняет знак уже между 20% (+8,05) и 30% (−0,12, интервал от −6,99 до 7,40), а при 40% проигрыш статистически значим. Относительно расписания по типу дня переход происходит лишь между 50 и 60%. При потере 50% выбор базы буквально меняет знак управленческой рекомендации».">
+<h2>Что меняется без объявления скидок?</h2><main><p>Для 122 тестовых вечеров с запасом 17 багетов уменьшаем только дополнительные покупки от скидки без объявления. Продажи по чекам оставляем прежними.</p>
+<svg role="img" aria-label="При одинаковом прогнозе средняя разница меняет знак между 20 и 30%, для расписания по типу дня между 50 и 60%." viewBox="0 0 1128 358">
+<text x="0" y="20" text-anchor="start" class="axis" style="fill:var(--ink)">Прибыль ДП минус прибыль расписания, усл. ед. за вечер</text>
+<line x1="63" y1="46.0" x2="842" y2="46.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="53.0" text-anchor="end" class="axis" style="fill:var(--ink)">60</text>
+<line x1="63" y1="83.0" x2="842" y2="83.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="90.0" text-anchor="end" class="axis" style="fill:var(--ink)">40</text>
+<line x1="63" y1="120.0" x2="842" y2="120.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="127.0" text-anchor="end" class="axis" style="fill:var(--ink)">20</text>
+<line x1="63" y1="157.0" x2="842" y2="157.0" stroke="#202832" stroke-width="2"/>
+<text x="49" y="164.0" text-anchor="end" class="axis" style="fill:var(--ink)">0</text>
+<line x1="63" y1="194.0" x2="842" y2="194.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="201.0" text-anchor="end" class="axis" style="fill:var(--ink)">-20</text>
+<line x1="63" y1="231.0" x2="842" y2="231.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="238.0" text-anchor="end" class="axis" style="fill:var(--ink)">-40</text>
+<line x1="63" y1="268.0" x2="842" y2="268.0" stroke="#dee3e7" stroke-width="1"/>
+<text x="49" y="275.0" text-anchor="end" class="axis" style="fill:var(--ink)">-60</text>
+<text x="63" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">0%</text>
+<text x="140" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">10%</text>
+<text x="217" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">20%</text>
+<text x="294" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">30%</text>
+<text x="371" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">40%</text>
+<text x="448" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">50%</text>
+<text x="525" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">60%</text>
+<text x="602" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">70%</text>
+<text x="679" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">80%</text>
+<text x="756" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">90%</text>
+<text x="833" y="309" text-anchor="middle" class="axis" style="fill:var(--ink)">100%</text>
+<polyline points="63,71.419 140,85.33099999999999 217,99.7055 294,114.8385 371,130.878 448,146.7325 525,162.9385 602,179.0335 679,196.1275 756,214.0355 833,231.40699999999998" stroke="#626c74" fill="none" stroke-width="4"/>
+<text x="860" y="237.40699999999998" text-anchor="start" class="" style="fill:#626c74">По типу дня</text>
+<polyline points="63,113.821 140,127.733 217,142.1075 294,157.222 371,173.2615 448,189.1345 525,205.3405 602,221.4355 679,238.52949999999998 756,256.4375 833,273.809" stroke="#355f80" fill="none" stroke-width="4"/>
+<text x="860" y="279.809" text-anchor="start" class="" style="fill:#355f80">С прогнозом ДП</text>
+<text x="448" y="347" text-anchor="middle" class="" style="fill:var(--ink)">Доля потерянных дополнительных покупок</text></svg><p>При одинаковом прогнозе средний выигрыш ДП исчезает при потере <b>20–30%</b> дополнительных покупок. При потере 40% расписание уже статистически значимо выгоднее.</p></main><footer>12 / 14</footer>
+</section>
+<section class="slide" data-time="7:45–8:25 · 40 сек" data-notes="«Два вывода о границах применимости. Во-первых, с ростом партии от 11 до 24 абсолютный выигрыш ДП при общем прогнозе вырастает в шесть раз — с +8,16 до +50,50. Но неочевидный факт: устойчивость к потере спроса для 17 и 24 остаётся в том же диапазоне 20–30%, потому что абсолютные потери от снижения ρ тоже растут. Во-вторых, при неверных предположениях о спросе простое правило выигрывает: при нулевой эластичности полная цена лучше ДП на 41,00, а при усиленном разбросе порог по остатку лучше на 19,13».">
+<h2>Насколько устойчив результат</h2><main><p>Запас задаём по продажам с 17:30 до 19:00 за 269 обучающих вечеров.<br>Для основного сценария берём медиану (<b>17</b>), для проверки - квартили (<b>11 и 24</b>).</p>
+<div><p class="small">ДП против расписания с тем же прогнозом на 122 тестовых датах</p><table class="compact"><tr><th>Начальный запас</th><th>Выигрыш за вечер без потери<br>спроса, усл. ед.</th><th>При какой потере дополнительных<br>покупок исчезает выигрыш</th></tr>
+<tr><td>11 багетов</td><td>+8,16</td><td>30–40%</td></tr>
+<tr class="best"><td>17 багетов</td><td>+23,34</td><td>20–30%</td></tr>
+<tr><td>24 багета</td><td>+50,50</td><td>20–30%</td></tr>
+</table></div>
+<div class="list"><b>Когда ДП уступает при запасе 17 багетов</b>
+<p>Без отклика на скидку полная цена выгоднее на 41,00 усл. ед. за вечер.</p>
+<p>При большем разбросе спроса пороговое правило выгоднее на 19,13 усл. ед. за вечер.</p></div></main><footer>13 / 14</footer>
+</section>
+<section class="slide" data-time="8:25–9:00 · 35 сек" data-notes="«Подведём итог. В модели при партии 17 и общем прогнозе пересмотр цены даёт +23,34 за вечер (+2,9%), но реальная потеря спроса без объявления и истинная ценовая эластичность по чекам одной пекарни не наблюдаются. Первый шаг до запуска — аудит точности учётных остатков. Затем — кластерный полевой пилот на сопоставимых магазинах с тремя группами: полная цена, объявленное расписание и уценка по остатку при одном прогнозе. Критерий — прибыль после затрат на смену ценников при контроле списаний и доступности».">
+<h2>Выводы</h2><main><div class="item"><b>Прибыль</b><p>При запасе 17 багетов и одинаковом прогнозе ДП приносит на <b>2,9%</b> больше прибыли в базовом сценарии.</p></div><div class="item"><b>Объявление скидок</b><p>Если без объявления теряется 20–30% дополнительных покупок, среднее преимущество ДП исчезает.</p></div><div class="item"><b>Списания</b><p>При переходе на ДП списания снижаются относительно расписания с тем же прогнозом, но растут относительно расписания по типу дня.</p></div>
+<div style="border-top:1px solid var(--line);padding-top:24px"><p>По чекам одной пекарни нельзя оценить реальный отклик на скидки.</p>
+<p style="margin-top:12px"><b>Следующий шаг</b> - сравнить три группы пекарен в полевом эксперименте. Первая сохраняет полную цену, вторая объявляет расписание, третья меняет цену по остатку.</p></div></main><footer>14 / 14</footer>
+</section>
+</div></div>
 <div id="progress-bar"></div>
 
 <div id="notes-drawer">
