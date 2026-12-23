@@ -1,0 +1,4 @@
+split,group,days,weeks,mean,sd,zero_dates
+test,low,38,17,17.157895,9.550793,3
+test,high,84,22,25.690476,12.084019,3
+test,all,122,22,23.032787,11.991687,6

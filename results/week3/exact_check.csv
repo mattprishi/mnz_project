@@ -1,0 +1,4 @@
+split,scenario,q,beta,rho,days,method,exact_profit,mc_profit,exact_minus_mc
+test,base,17,0.8,1.0,122,dp,831.417561,831.384157,0.033404
+test,base,17,0.8,1.0,122,calendar,784.940317,785.122054,-0.181737
+test,base,17,0.8,1.0,122,dp_minus_calendar,46.477244,46.262103,0.215141
