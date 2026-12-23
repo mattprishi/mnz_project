@@ -6,7 +6,7 @@
 
 ## Неделя 4. Материалы защиты
 
-[Итоговый отчёт](reports/report.md) · [Презентация с заметками](defense/defense.html) · [Слайды в PDF](defense/defense.pdf)
+[Итоговый отчёт (PDF)](reports/report.pdf) · [Отчёт на GitHub](reports/report.md) · [Презентация с заметками](defense/defense.html) · [Слайды в PDF](defense/defense.pdf)
 
 ### Как повторить расчёты
 
